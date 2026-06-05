@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alamtri Nexus — Enterprise Operational Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1117;--bg2:#161b22;--bg3:#1c2128;--bg4:#22272e;--border:#30363d;--border2:#444c56;--text:#e6edf3;--text2:#8b949e;--text3:#6e7681;--accent:#58a6ff;--accent2:#1f6feb;--green:#3fb950;--green-bg:rgba(63,185,80,0.1);--amber:#d29922;--amber-bg:rgba(210,153,34,0.1);--red:#f85149;--red-bg:rgba(248,81,73,0.1);--blue-bg:rgba(88,166,255,0.08);--radius:8px;--radius-lg:12px;--font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;--sidebar-w:260px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:13px;line-height:1.5;overflow-x:hidden}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:3px}
+
+/* TOPBAR */
+.topbar{position:fixed;top:0;left:0;right:0;height:56px;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 20px;gap:16px;z-index:100}
+.mobile-menu-btn {display:none; background:none; border:none; color:var(--text); font-size:24px; cursor:pointer;}
+.logo{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;color:var(--text);width:calc(var(--sidebar-w) - 20px)}
+.logo-mark{width:30px;height:30px;background:linear-gradient(135deg,#58a6ff,#1f6feb);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+.search-bar{flex:1;max-width:400px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:6px 12px;display:flex;align-items:center;gap:8px}
+.search-bar input{background:none;border:none;color:var(--text);font-family:var(--font);width:100%;outline:none;font-size:13px}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:16px}
+.badge-live{background:var(--green-bg);color:var(--green);border:1px solid rgba(63,185,80,0.3);padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;display:flex;align-items:center;gap:6px}
+.live-dot{width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#58a6ff,#1f6feb);display:flex;align-items:center;justify-content:center;font-weight:600;color:#fff;cursor:pointer;font-size:12px}
+
+/* SIDEBAR */
+.sidebar{position:fixed;top:56px;left:0;width:var(--sidebar-w);height:calc(100vh - 56px);background:var(--bg2);border-right:1px solid var(--border);overflow-y:auto;padding:16px 8px; transition: transform 0.3s ease; z-index:90;}
+.nav-group{margin-bottom:16px}
+.nav-label{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin:0 10px 6px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;color:var(--text2);cursor:pointer;transition:all .15s;font-weight:500;font-size:13px}
+.nav-item:hover{background:var(--bg3);color:var(--text)}
+.nav-item.active{background:var(--blue-bg);color:var(--accent);font-weight:600}
+
+/* MAIN CONTENT */
+.main-content{margin-left:var(--sidebar-w);margin-top:56px;padding:24px;min-height:calc(100vh - 56px); transition: margin-left 0.3s ease;}
+.page{display:none; animation:fadeIn 0.2s ease;}
+.tab-pane{display:none; animation:fadeIn 0.2s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+/* HEADERS & NAV */
+.page-header{margin-bottom:20px;padding:16px 20px;background:var(--bg2);border-radius:var(--radius-lg);border:1px solid var(--border);display:flex;align-items:center;gap:16px;justify-content:space-between}
+.page-header-left{display:flex;align-items:center;gap:16px}
+.page-icon{font-size:24px;width:44px;height:44px;background:var(--bg3);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.page-title h1{font-size:20px;font-weight:700}
+.page-title p{color:var(--text2);font-size:13px;margin-top:2px}
+.sub-nav{display:flex;gap:4px;background:var(--bg2);padding:4px;border-radius:8px;margin-bottom:20px;border:1px solid var(--border);overflow-x:auto}
+.sub-nav-btn{padding:8px 16px;border:none;background:none;color:var(--text2);font-family:var(--font);font-size:13px;font-weight:600;border-radius:6px;cursor:pointer;transition:all .15s;white-space:nowrap;}
+.sub-nav-btn:hover{color:var(--text)}
+.sub-nav-btn.active{background:var(--bg3);color:var(--text)}
+
+/* GRIDS */
+.grid-6{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:20px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.grid-2-1{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:20px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:20px}
+
+/* CARDS & COMPONENTS */
+.metric-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px}
+.metric-label{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;margin-bottom:8px}
+.metric-val{font-size:26px;font-weight:700;font-family:var(--mono);line-height:1;margin-bottom:6px}
+.val-green{color:var(--green)}.val-blue{color:var(--accent)}.val-amber{color:var(--amber)}.val-red{color:var(--red)}
+.metric-sub{font-size:12px;color:var(--text2)}
+.progress-bar-wrap{width:100%;height:6px;background:var(--bg4);border-radius:3px;margin-top:8px;overflow:hidden;}
+.progress-fill{height:100%;border-radius:3px;}
+
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:20px; display:flex; flex-direction:column;}
+.card-header{padding:12px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;font-weight:600;background:rgba(255,255,255,0.01)}
+.card-body{padding:20px; flex:1; overflow-x:auto;}
+
+.preview-card{background:var(--bg3);border-radius:8px;padding:14px;margin-bottom:12px;border:1px solid var(--border);border-left:4px solid var(--accent)}
+.preview-card.shift-b{border-left-color:var(--green)}
+.preview-card.shift-c{border-left-color:var(--amber)}
+.preview-header{display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:6px}
+.preview-title{font-weight:600;color:var(--accent)}
+.preview-desc{font-size:13px;color:var(--text);margin-bottom:10px;line-height:1.4}
+.preview-footer{display:flex;justify-content:space-between;align-items:center; flex-wrap:wrap; gap:8px;}
+.preview-stats{display:flex;gap:12px;font-family:var(--mono);font-size:11px;color:var(--text3)}
+
+.data-table{width:100%;border-collapse:collapse;font-size:13px; min-width:600px;}
+.data-table th{text-align:left;padding:12px 14px;font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;background:var(--bg3);border-bottom:1px solid var(--border); white-space:nowrap;}
+.data-table td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text)}
+.data-table tr:hover td{background:var(--bg3)}
+
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px; white-space:nowrap;}
+.badge-green{background:var(--green-bg);color:var(--green);border:1px solid rgba(63,185,80,0.2)}
+.badge-amber{background:var(--amber-bg);color:var(--amber);border:1px solid rgba(210,153,34,0.2)}
+.badge-red{background:var(--red-bg);color:var(--red);border:1px solid rgba(248,81,73,0.2)}
+.badge-blue{background:var(--blue-bg);color:var(--accent);border:1px solid rgba(88,166,255,0.2)}
+
+.task-item{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;margin-bottom:8px}
+.task-desc{flex:1;font-size:13px}
+.task-progress-bg{width:120px;height:6px;background:var(--bg4);border-radius:3px;overflow:hidden;flex-shrink:0;}
+.task-progress-fill{height:100%;background:var(--green)}
+
+.doc-item{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid var(--border);background:var(--bg3);border-radius:8px;margin-bottom:8px; flex-wrap:wrap;}
+.doc-item:last-child{border-bottom:none;}
+.btn{padding:6px 14px;border-radius:6px;border:1px solid var(--border);background:var(--bg4);color:var(--text);font-weight:600;cursor:pointer;font-size:12px; transition: all 0.2s; white-space:nowrap;}
+.btn:hover{background:var(--bg3)}
+.btn-primary{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.btn-primary:hover{background:#388bfd}
+
+/* ORG GRID & CHAT */
+.org-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.org-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.org-head{display:flex;align-items:center;gap:12px}
+.org-avatar{width:36px;height:36px;border-radius:50%;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:16px;border:1px solid var(--border2);flex-shrink:0;}
+.org-info h4{font-size:13px;font-weight:600;margin-bottom:2px}
+.org-info p{font-size:11px;color:var(--accent)}
+.org-meta-box{background:var(--bg2);padding:8px;border-radius:6px;font-size:11px;color:var(--text2);display:flex;flex-direction:column;gap:4px}
+.org-foot{font-size:11px;color:var(--text3);border-top:1px dashed var(--border);padding-top:6px;font-weight:500}
+
+/* CHAT RATA KIRI MURNI & DUAL CHAT */
+.chat-area{height:450px;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.chat-window{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:16px}
+.chat-bubble-wrap{display:flex;gap:12px;max-width:90%}
+.chat-text-box{background:var(--bg3);padding:12px 16px;border-radius:0 12px 12px 12px;font-size:13px;line-height:1.5; border:1px solid var(--border)}
+.chat-user-meta{font-size:11px;color:var(--text3);margin-bottom:6px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
+.chat-user-role {color: var(--accent); font-weight: 600;}
+.chat-bar-footer{display:flex;padding:12px;background:var(--bg2);border-top:1px solid var(--border);gap:10px}
+.chat-bar-footer input{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px 14px;color:var(--text);outline:none; font-family: var(--font);}
+.dual-chat-container { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.mention { color: var(--accent); font-weight: 600; cursor: pointer; }
+.mention:hover { text-decoration: underline; }
+
+/* ROSTER CALENDAR (70 HARI) */
+.roster-calendar{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin-top:12px; overflow-x:auto;}
+.roster-box{aspect-ratio:1;border-radius:4px;background:var(--bg4);font-size:10px;display:flex;align-items:center;justify-content:center;color:var(--text3); min-width:20px;}
+.roster-box.active-work{background:var(--accent2);color:#fff;opacity:0.8}
+.roster-box.active-off{background:var(--green);color:#fff;opacity:0.9;font-weight:700}
+.roster-box.current-day{border:2px solid #fff;opacity:1;box-shadow: 0 0 8px var(--green); transform: scale(1.1); z-index: 10;}
+
+.floating-contact{position:fixed;bottom:20px;right:20px;background:#252b34;border:1px solid var(--border2);padding:10px 18px;border-radius:30px;font-weight:600;display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,0.6);cursor:pointer;z-index:999}
+
+/* RESPONSIVE MOBILE CSS */
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main-content { margin-left: 0; padding: 16px; }
+  .mobile-menu-btn { display: block; }
+  .logo { width: auto; }
+  .search-bar { display: none; } /* Sembunyikan search bar di HP biar lega */
+  .grid-6, .grid-4, .grid-2-1, .grid-2, .dual-chat-container { grid-template-columns: 1fr; }
+  .page-header { flex-direction: column; align-items: flex-start; }
+  .page-header .btn { align-self: flex-start; margin-top: 10px; }
+  .doc-item { flex-direction: column; align-items: flex-start; }
+  .doc-item .btn { align-self: stretch; width: 100%; text-align: center; }
+}
+@media (min-width: 901px) {
+  .mobile-menu-btn { display: none; }
+}
+</style>
+
+<script>
+  function toggleMobileMenu() {
+    var sidebar = document.querySelector('.sidebar');
+    sidebar.classList.toggle('open');
+  }
+
+  function nav(pageId) {
+    var pages = document.getElementsByClassName('page');
+    for(var i=0; i<pages.length; i++) pages[i].style.display = 'none';
+    var navItems = document.getElementsByClassName('nav-item');
+    for(var j=0; j<navItems.length; j++) navItems[j].classList.remove('active');
+    
+    var targetPage = document.getElementById('page-' + pageId);
+    if(targetPage) targetPage.style.display = 'block';
+    var targetNav = document.getElementById('nav-' + pageId);
+    if(targetNav) targetNav.classList.add('active');
+    
+    // Tutup sidebar di HP setelah klik menu
+    if(window.innerWidth <= 900) {
+      document.querySelector('.sidebar').classList.remove('open');
+    }
+    window.scrollTo(0,0);
+  }
+
+  function switchTab(deptId, tabName, btnEl) {
+    var page = document.getElementById('page-' + deptId);
+    if(!page) return;
+    
+    var panes = page.getElementsByClassName('tab-pane');
+    for(var i=0; i<panes.length; i++) panes[i].style.display = 'none';
+    var btns = page.getElementsByClassName('sub-nav-btn');
+    for(var j=0; j<btns.length; j++) btns[j].classList.remove('active');
+    
+    var targetTab = document.getElementById(deptId + '-' + tabName);
+    if(targetTab) targetTab.style.display = 'block';
+    if(btnEl) btnEl.classList.add('active');
+  }
+</script>
+</head>
+<body>
+
+<div class="topbar">
+  <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+  <div class="logo"><div class="logo-mark">AN</div> Alamtri Nexus</div>
+  <div class="search-bar"><span>🔍</span><input type="text" placeholder="Cari data operasional, dokumen teknis, SOP..."></div>
+  <div class="topbar-right">
+    <div class="badge-live"><div class="live-dot"></div> SY500 Active</div>
+    <div class="avatar" onclick="nav('akun')">MF</div>
+  </div>
+</div>
+
+<div class="sidebar">
+  <div class="nav-group">
+    <div class="nav-label">UTAMA</div>
+    <div class="nav-item active" id="nav-beranda" onclick="nav('beranda')">🏠 Beranda Dashboard</div>
+    <div class="nav-item" id="nav-akun" onclick="nav('akun')">👤 Akun & Roster Saya</div>
+    <div class="nav-item" id="nav-produksi" onclick="nav('produksi')">📊 Laporan Produksi</div>
+    <div class="nav-item" id="nav-koordinasi" onclick="nav('koordinasi')">💬 Koordinasi Pusat</div>
+  </div>
+  <div class="nav-group">
+    <div class="nav-label">PROSES PRODUKSI SY500</div>
+    <div class="nav-item" id="nav-kalsinasi" onclick="nav('kalsinasi')">🔥 Kalsinasi</div>
+    <div class="nav-item" id="nav-molding" onclick="nav('molding')">📦 Molding</div>
+    <div class="nav-item" id="nav-baking" onclick="nav('baking')">🌡️ Baking</div>
+    <div class="nav-item" id="nav-rodding" onclick="nav('rodding')">⚡ Rodding</div>
+    <div class="nav-item" id="nav-electrical" onclick="nav('electrical')">🔌 Power – Electrical</div>
+    <div class="nav-item" id="nav-power" onclick="nav('power')">⚙️ Power (Utilitas & WHB)</div>
+    <div class="nav-item" id="nav-purifikasi" onclick="nav('purifikasi')">💧 Purifikasi (GTC)</div>
+    <div class="nav-item" id="nav-potroom" onclick="nav('potroom')">🏭 Potroom</div>
+    <div class="nav-item" id="nav-casting" onclick="nav('casting')">🪙 Casting Shop</div>
+    <div class="nav-item" id="nav-lab" onclick="nav('lab')">🧪 Laboratorium</div>
+  </div>
+</div>
+
+<div class="floating-contact" onclick="alert('Panggilan darurat diarahkan ke Admin Pusat Operasional: Ext 9900')">📞 Hubungi Admin Dept</div>
+
+<div class="main-content">
+
+  <div id="page-beranda" class="page" style="display:block;">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-icon">🏭</div>
+        <div class="page-title">
+          <h1>Sistem Terintegrasi Alamtri Nexus</h1>
+          <p>Teknologi Sel Elektrolisis 500 kA — Pemantauan Real-time Lini Komunikasi & Produksi</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="grid-6">
+      <div class="metric-card" style="border-top: 3px solid var(--amber)">
+        <div class="metric-label">Aluminium Ingot Hari Ini</div>
+        <div class="metric-val val-amber">847 <span style="font-size:13px;color:var(--text2)">ton</span></div>
+        <div style="height:4px;background:var(--bg3);border-radius:2px;margin:6px 0"><div style="width:84.7%;height:100%;background:var(--amber)"></div></div>
+        <div class="metric-sub">84.7% dari target 1.000 ton</div>
+      </div>
+      <div class="metric-card" style="border-top: 3px solid var(--amber)">
+        <div class="metric-label">Pot Aktif / Total Pot</div>
+        <div class="metric-val val-amber">300<span style="font-size:14px;color:var(--text3)">/372</span></div>
+        <div style="height:4px;background:var(--bg3);border-radius:2px;margin:6px 0"><div style="width:80.6%;height:100%;background:var(--amber)"></div></div>
+        <div class="metric-sub">72 pot non-aktif (ramp-up)</div>
+      </div>
+      <div class="metric-card" style="border-top: 3px solid var(--amber)">
+        <div class="metric-label">Carbon Block Dihasilkan</div>
+        <div class="metric-val val-amber">1.240 <span style="font-size:13px;color:var(--text2)">unit</span></div>
+        <div style="height:4px;background:var(--bg3);border-radius:2px;margin:6px 0"><div style="width:77.5%;height:100%;background:var(--amber)"></div></div>
+        <div class="metric-sub">Target: 1.600 unit/hari</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Arus Supply</div>
+        <div class="metric-val">500 <span style="font-size:13px;color:var(--text2)">kA</span></div>
+        <div class="metric-sub">Nominal Setpoint SY500</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Tegangan Rata-rata</div>
+        <div class="metric-val">4.12 <span style="font-size:13px;color:var(--text2)">V/pot</span></div>
+        <div class="metric-sub">Set point: 4.10 V/pot</div>
+      </div>
+      <div class="metric-card" style="background:var(--green-bg)">
+        <div class="metric-label">Efisiensi Faraday</div>
+        <div class="metric-val val-green">91.4 <span style="font-size:13px">%</span></div>
+        <div class="metric-sub">↑ +0.3% vs kemarin</div>
+      </div>
+    </div>
+
+    <div class="grid-2-1">
+      <div class="card">
+        <div class="card-header">📈 Tren Produksi Ingot Harian — 7 Hari Terakhir (Ton)</div>
+        <div class="card-body" style="height:210px; display:flex; align-items:flex-end; gap:14px; padding-top:24px; overflow-x:auto;">
+          <div style="flex:1; min-width:40px; display:flex; flex-direction:column; align-items:center; gap:6px"><div style="font-family:var(--mono); font-size:11px; font-weight:bold; color:var(--accent)">934</div><div style="width:100%; background:var(--accent2); height:121px; border-radius:4px 4px 0 0; opacity:0.7"></div><div style="font-size:11px; color:var(--text3)">28/05</div></div>
+          <div style="flex:1; min-width:40px; display:flex; flex-direction:column; align-items:center; gap:6px"><div style="font-family:var(--mono); font-size:11px; font-weight:bold; color:var(--accent)">912</div><div style="width:100%; background:var(--accent2); height:118px; border-radius:4px 4px 0 0; opacity:0.7"></div><div style="font-size:11px; color:var(--text3)">29/05</div></div>
+          <div style="flex:1; min-width:40px; display:flex; flex-direction:column; align-items:center; gap:6px"><div style="font-family:var(--mono); font-size:11px; font-weight:bold; color:var(--accent)">967</div><div style="width:100%; background:var(--accent2); height:125px; border-radius:4px 4px 0 0; opacity:0.7"></div><div style="font-size:11px; color:var(--text3)">30/05</div></div>
+          <div style="flex:1; min-width:40px; display:flex; flex-direction:column; align-items:center; gap:6px"><div style="font-family:var(--mono); font-size:11px; font-weight:bold; color:var(--accent)">888</div><div style="width:100%; background:var(--accent2); height:115px; border-radius:4px 4px 0 0; opacity:0.7"></div><div style="font-size:11px; color:var(--text3)">31/05</div></div>
+          <div style="flex:1; min-width:40px; display:flex; flex-direction:column; align-items:center; gap:6px"><div style="font-family:var(--mono); font-size:11px; font-weight:bold; color:var(--accent)">943</div><div style="width:100%; background:var(--accent2); height:122px; border-radius:4px 4px 0 0; opacity:0.7"></div><div style="font-size:11px; color:var(--text3)">01/06</div></div>
+          <div style="flex:1; min-width:40px; display:flex; flex-direction:column; align-items:center; gap:6px"><div style="font-family:var(--mono); font-size:11px; font-weight:bold; color:var(--accent)">912</div><div style="width:100%; background:var(--accent2); height:118px; border-radius:4px 4px 0 0; opacity:0.7"></div><div style="font-size:11px; color:var(--text3)">02/06</div></div>
+          <div style="flex:1; min-width:40px; display:flex; flex-direction:column; align-items:center; gap:6px"><div style="font-family:var(--mono); font-size:11px; font-weight:bold; color:var(--accent)">847</div><div style="width:100%; background:var(--accent2); height:110px; border-radius:4px 4px 0 0; opacity:1"></div><div style="font-size:11px; color:var(--text3)">03/06</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">Peringatan Sistem & Pengumuman</div>
+        <div class="card-body" style="padding:10px">
+          <div class="task-item" style="border-left:3px solid var(--red)"><div class="task-desc"><strong>Kalsinasi:</strong> Area 14-16 Furnace 2 berada di suhu 1.145°C (Batas bawah 1.150°C).</div></div>
+          <div class="task-item" style="border-left:3px solid var(--green)"><div class="task-desc"><strong>Utilitas:</strong> Penyerapan Waste Heat Boiler optimal, generator turbine stabil.</div></div>
+          <div class="task-item" style="border-left:3px solid var(--amber)"><div class="task-desc"><strong>Lab Analisis:</strong> Pot nomor 45 butuh penyesuaian aditif AlF3 harian.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-produksi" class="page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-icon" style="background:var(--blue-bg); color:var(--accent)">📊</div>
+        <div class="page-title">
+          <h1>Laporan Produksi</h1>
+          <p>Data historis produksi harian seluruh departemen smelter</p>
+        </div>
+      </div>
+      <button class="btn btn-primary">⬇ Export CSV</button>
+    </div>
+    
+    <div class="sub-nav">
+      <button class="sub-nav-btn active">Harian</button>
+      <button class="sub-nav-btn">Mingguan</button>
+      <button class="sub-nav-btn">Bulanan</button>
+    </div>
+
+    <div class="card">
+      <div class="card-body" style="padding:0; overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr><th>TANGGAL</th><th>INGOT (TON)</th><th>POT AKTIF</th><th>CARBON BLOCK</th><th>ARUS (KA)</th><th>TEGANGAN (V)</th><th>EFISIENSI (%)</th><th>STATUS</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>03/06/2026</td><td><strong>847</strong></td><td>300</td><td>1240</td><td>500</td><td>4.12</td><td>91.4</td><td><span class="badge badge-green">Normal</span></td></tr>
+            <tr><td>02/06/2026</td><td><strong style="color:var(--green)">912</strong></td><td>300</td><td>1290</td><td>500</td><td>4.10</td><td>92.1</td><td><span class="badge badge-green">Normal</span></td></tr>
+            <tr><td>01/06/2026</td><td><strong style="color:var(--green)">943</strong></td><td>300</td><td>1310</td><td>500</td><td>4.11</td><td>92.5</td><td><span class="badge badge-green">Normal</span></td></tr>
+            <tr><td>31/05/2026</td><td><strong>888</strong></td><td>300</td><td>1270</td><td>500</td><td>4.13</td><td>91.8</td><td><span class="badge badge-green">Normal</span></td></tr>
+            <tr><td>30/05/2026</td><td><strong style="color:var(--green)">967</strong></td><td>300</td><td>1380</td><td>500</td><td>4.09</td><td>93.2</td><td><span class="badge badge-green">Normal</span></td></tr>
+            <tr><td>29/05/2026</td><td><strong style="color:var(--green)">912</strong></td><td>300</td><td>1350</td><td>500</td><td>4.10</td><td>92.8</td><td><span class="badge badge-green">Normal</span></td></tr>
+            <tr><td>28/05/2026</td><td><strong style="color:var(--green)">934</strong></td><td>300</td><td>1260</td><td>500</td><td>4.14</td><td>91.2</td><td><span class="badge badge-green">Normal</span></td></tr>
+            <tr><td>27/05/2026</td><td><strong style="color:var(--green)">912</strong></td><td>300</td><td>1300</td><td>500</td><td>4.11</td><td>92.1</td><td><span class="badge badge-green">Normal</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-koordinasi" class="page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-icon" style="background:var(--bg4); color:#fff">💬</div>
+        <div class="page-title">
+          <h1>Koordinasi Pusat</h1>
+          <p>Grup terpusat — lintas departemen dapat membaca dan merespon instruksi</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="dual-chat-container">
+      <div class="card">
+        <div class="card-header">
+          <div style="display:flex; align-items:center; gap:8px;">📢 Grup Koordinasi Umum</div>
+          <span class="badge badge-green">Online 24</span>
+        </div>
+        <div class="chat-area" style="border:none; border-radius:0;">
+          <div class="chat-window" style="height:450px;">
+            <div class="chat-bubble-wrap">
+              <div class="avatar" style="background:var(--red)">PR</div>
+              <div>
+                <div class="chat-user-meta"><span class="chat-user-role">Potroom</span> • 08:45</div>
+                <div class="chat-text-box">Siap, <span class="mention">@Power_Electrical</span> arus kok agak goyang ya di Potroom 1 Area Utara? Efisiensi pot 18 langsung turun 3%.</div>
+              </div>
+            </div>
+            <div class="chat-bubble-wrap">
+              <div class="avatar" style="background:var(--amber)">EL</div>
+              <div>
+                <div class="chat-user-meta"><span class="chat-user-role">Power – Electrical</span> • 08:48</div>
+                <div class="chat-text-box">⚠️ <span class="mention">@Potroom</span> Siap dicek tim, arus di busbar barat memang turun sesaat. Sedang investigasi jalur Recti 3.</div>
+              </div>
+            </div>
+            <div class="chat-bubble-wrap">
+              <div class="avatar">MF</div>
+              <div>
+                <div class="chat-user-meta"><span class="chat-user-role">MF (Engineer)</span> • 09:02</div>
+                <div class="chat-text-box">Update dari Lab: sampel bath dari Potroom 1 Area 2 sedang diproses, hasil molecular ratio keluar ±2 jam lagi untuk referensi penambahan AlF3.</div>
+              </div>
+            </div>
+          </div>
+          <div class="chat-bar-footer">
+            <input type="text" placeholder="Tulis pesan ke grup umum...">
+            <button class="btn btn-primary">Kirim</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div style="display:flex; align-items:center; gap:8px;">🔄 Koordinasi Antar Departemen</div>
+          <span class="badge badge-blue">Aktif</span>
+        </div>
+        <div class="chat-area" style="border:none; border-radius:0;">
+          <div class="chat-window" style="height:450px;">
+            <div class="chat-bubble-wrap">
+              <div class="avatar" style="background:var(--red)">KL</div>
+              <div>
+                <div class="chat-user-meta"><span class="chat-user-role">Kalsinasi → Baking</span> • 07:30</div>
+                <div class="chat-text-box">Batch CPC-043 selesai kalsinasi. Total 210 ton siap ditransfer ke Molding. Suhu rata-rata lapisan 2: 1.300°C.</div>
+              </div>
+            </div>
+            <div class="chat-bubble-wrap">
+              <div class="avatar" style="background:var(--amber)">BK</div>
+              <div>
+                <div class="chat-user-meta"><span class="chat-user-role">Baking</span> • 07:45</div>
+                <div class="chat-text-box">Diterima. Pit 16-30 siap masuk fase heating mulai jam 09.00.</div>
+              </div>
+            </div>
+            <div class="chat-bubble-wrap">
+              <div class="avatar" style="background:var(--blue-bg); color:var(--accent)">PF</div>
+              <div>
+                <div class="chat-user-meta"><span class="chat-user-role">Purifikasi → Potroom</span> • 08:15</div>
+                <div class="chat-text-box">Gas scrubber unit 2 beroperasi penuh. Emisi HF tercatat sangat baik di angka 0.82 kg/t Al. Aman.</div>
+              </div>
+            </div>
+            <div class="chat-bubble-wrap">
+              <div class="avatar" style="background:var(--amber)">BK</div>
+              <div>
+                <div class="chat-user-meta"><span class="chat-user-role">Baking → Rodding</span> • 09:30</div>
+                <div class="chat-text-box"><span class="mention">@Rodding</span> Anoda matang siap ditarik dari area force cooling down. Tolong alokasikan yoke-nya ya.</div>
+              </div>
+            </div>
+          </div>
+          <div class="chat-bar-footer">
+            <input type="text" placeholder="Koordinasi spesifik antar departemen...">
+            <button class="btn btn-primary">Kirim</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div id="page-akun" class="page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-icon" style="background:var(--accent2); color:#fff">MF</div>
+        <div class="page-title">
+          <h1>Profil Karyawan</h1>
+          <p>Informasi internal, penugasan harian, dan sistem manajemen shift kerja lapangan</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="grid-2-1">
+      <div class="card">
+        <div class="card-header">Detail Personil</div>
+        <div class="card-body">
+          <table class="data-table">
+            <tr><td>Nama Lengkap</td><td><strong>Muhammad Fadillah</strong></td></tr>
+            <tr><td>Jabatan / Role</td><td><span class="badge badge-blue">Smelter Engineer</span></td></tr>
+            <tr><td>Departemen Utama</td><td>Reduction & Potline Department (SY500 Project)</td></tr>
+            <tr><td>Telepon Kontak</td><td>+62 812-7743-XXXX (Ext. 4011)</td></tr>
+            <tr><td>Email Perusahaan</td><td>m.fadillah@alamtri.com</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">Kalender Roster Kerja (Siklus 70 Hari)</div>
+        <div class="card-body">
+          <div style="display:flex; justify-content:space-between; margin-bottom:10px">
+            <span style="font-weight:bold; font-size:14px">Siklus: Hari ke-14 / 56 <span style="font-weight:normal; font-size:12px; color:var(--text3)">(Kerja)</span></span>
+            <span class="badge badge-green">Scheduled Day Off</span>
+          </div>
+          <div class="roster-calendar">
+            <script>
+              // LOGIC ROSTER REVISI: 70 HARI. 
+              // 56 Hari Kerja (Hari ke 14, 28, 42, 56 adalah Day Off). 
+              // Hari 57-70 Libur Roster (2 Minggu full)
+              for(let i=1; i<=70; i++){
+                let isOff = (i > 56) || (i % 14 === 0);
+                let cls = isOff ? 'active-off' : 'active-work';
+                if(i === 14) cls += ' current-day'; // Tandai hari ini
+                document.write(`<div class="roster-box ${cls}">${i}</div>`);
+              }
+            </script>
+          </div>
+          <div style="display:flex; gap:12px; margin-top:12px; font-size:11px; color:var(--text3); flex-wrap:wrap;">
+            <span style="display:flex;align-items:center;gap:4px"><div style="width:10px;height:10px;background:var(--accent2);opacity:0.8;border-radius:2px"></div> Kerja On-Site</span>
+            <span style="display:flex;align-items:center;gap:4px"><div style="width:10px;height:10px;background:var(--green);opacity:0.9;border-radius:2px"></div> Libur (Day Off / Roster)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card">
+      <div class="card-header">Daftar Penugasan Hari Ini (Status: Scheduled Day Off)</div>
+      <div class="card-body task-list">
+        <div class="task-item"><input type="checkbox" checked style="margin-right:8px"><div class="task-desc">Evaluasi kalkulasi thermal cell preheating & startup phase blok sel baru SY500</div><span class="badge badge-green">Selesai</span></div>
+        <div class="task-item"><input type="checkbox" style="margin-right:8px" disabled><div class="task-desc" style="color:var(--text3)">Pemeriksaan distribusi keseragaman arus 500 kA di busbar bagian barat</div><span class="badge badge-amber">Ditunda (Day Off)</span></div>
+      </div>
+    </div>
+  </div>
+
+
+  <div id="page-kalsinasi" class="page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-icon" style="background:var(--red-bg); color:var(--red)">🔥</div>
+        <div class="page-title"><h1>Departemen Kalsinasi</h1><p>Sistem Operasional Vertical Shaft Furnace (2 Furnace x 54 Area) | Suhu: 1150-1350°C</p></div>
+      </div>
+    </div>
+    <div class="sub-nav">
+      <button class="sub-nav-btn active" onclick="switchTab('kalsinasi','dash',this)">Dashboard</button>
+      <button class="sub-nav-btn" onclick="switchTab('kalsinasi','log',this)">Log Shift</button>
+      <button class="sub-nav-btn" onclick="switchTab('kalsinasi','tugas',this)">Pekerjaan Harian</button>
+      <button class="sub-nav-btn" onclick="switchTab('kalsinasi','dokumen',this)">Dokumen</button>
+      <button class="sub-nav-btn" onclick="switchTab('kalsinasi','org',this)">Struktur Personil</button>
+      <button class="sub-nav-btn" onclick="switchTab('kalsinasi','chat',this)">Chat Internal</button>
+    </div>
+    
+    <div id="kalsinasi-dash" class="tab-pane active" style="display:block;">
+      <div class="grid-4">
+        <div class="metric-card" style="border-top:3px solid var(--amber)"><div class="metric-label">Produksi Harian CPC</div><div class="metric-val val-amber">210 <span style="font-size:14px;color:var(--text3)">ton</span></div><div class="progress-bar-wrap"><div class="progress-fill" style="width:60%;background:var(--amber)"></div></div><div class="metric-sub">60% dari Target: 350 ton</div></div>
+        <div class="metric-card"><div class="metric-label">Lapisan Ke-2 (Avg)</div><div class="metric-val val-green">1.300 °C</div><div class="metric-sub">Range 1250-1350°C</div></div>
+        <div class="metric-card"><div class="metric-label">Lapisan Ke-8 (Avg)</div><div class="metric-val val-green">1.050 °C</div><div class="metric-sub">Range 950-1150°C</div></div>
+        <div class="metric-card"><div class="metric-label">Volatile Matter</div><div class="metric-val val-green">0.41 %</div><div class="metric-sub">Spec: ≤0.5%</div></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">📋 Log Shift Hari Ini</div>
+          <div class="card-body" style="padding:16px;">
+            <div class="preview-card shift-a"><div class="preview-header"><span class="preview-title">Shift A <span style="color:var(--text3);font-weight:normal;margin-left:8px">07:00-15:00</span></span><span>SPV: Hendra Satya</span></div><div class="preview-desc">Operasi furnace 1 berjalan normal. Batch GPC-043 masuk. Furnace 2 sedang proses refractory.</div><div class="preview-footer"><div class="preview-stats">CPC: 105 ton | Lap 2: 1.300°C</div><span class="badge badge-green">Selesai</span></div></div>
+            <div class="preview-card shift-b"><div class="preview-header"><span class="preview-title">Shift B <span style="color:var(--text3);font-weight:normal;margin-left:8px">15:00-23:00</span></span><span>SPV: Rudi Prasetyo</span></div><div class="preview-desc">Kelanjutan operasi furnace. Laju umpan dipertahankan, pemantauan 8 lapisan api sesuai parameter.</div><div class="preview-footer"><div class="preview-stats">CPC: 105 ton | Lap 8: 1.050°C</div><span class="badge badge-green">Selesai</span></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">🔥 Profil Suhu 8 Lapisan Pembakaran</div>
+          <div class="card-body" style="padding:0; overflow-x:auto;">
+            <table class="data-table">
+              <thead><tr><th>LAPISAN</th><th>TARGET RANGE</th><th>SUHU AKTUAL</th><th>STATUS</th></tr></thead>
+              <tbody>
+                <tr><td>Lapisan 1 (Zona Api)</td><td>1350 - 1400 °C</td><td>1.380 °C</td><td><span class="badge badge-green">Normal</span></td></tr>
+                <tr><td>Lapisan 2</td><td>1250 - 1350 °C</td><td>1.300 °C</td><td><span class="badge badge-green">Normal</span></td></tr>
+                <tr><td>Lapisan 3 & 4</td><td>1150 - 1250 °C</td><td>1.200 °C</td><td><span class="badge badge-green">Normal</span></td></tr>
+                <tr><td>Lapisan 5 s.d 7</td><td>1050 - 1150 °C</td><td>1.100 °C</td><td><span class="badge badge-green">Normal</span></td></tr>
+                <tr><td>Lapisan 8 (Discharge)</td><td>950 - 1150 °C</td><td>1.050 °C</td><td><span class="badge badge-green">Normal</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div id="kalsinasi-log" class="tab-pane">
+      <div class="card"><div class="card-header">Log Operan Shift Digital Historis</div><div class="card-body" style="padding:0;overflow-x:auto;">
+        <table class="data-table">
+          <thead><tr><th>Tanggal</th><th>Shift</th><th>Pengawas</th><th>Parameter Utama</th><th>Status</th><th>Catatan Temuan</th></tr></thead>
+          <tbody>
+            <tr><td>03/06/2026</td><td><span class="badge badge-blue">Shift A</span></td><td>Hendra Satya</td><td>105 ton | Lap 8: 1.050 °C</td><td><span class="badge badge-green">Selesai</span></td><td>Furnace 2 Perawatan Refractory</td></tr>
+            <tr><td>03/06/2026</td><td><span class="badge badge-green">Shift B</span></td><td>Rudi Prasetyo</td><td>105 ton | Lap 2: 1.300 °C</td><td><span class="badge badge-green">Selesai</span></td><td>Aman, penyesuaian laju umpan</td></tr>
+            <tr><td>02/06/2026</td><td><span class="badge badge-amber">Shift C</span></td><td>Andi Wijaya</td><td>140 ton | Lap 8: 1.020 °C</td><td><span class="badge badge-green">Selesai</span></td><td>Pemantauan rutin area discharge</td></tr>
+            <tr><td>01/06/2026</td><td><span class="badge badge-blue">Shift A</span></td><td>Hendra Satya</td><td>120 ton | Lap 8: 1.050 °C</td><td><span class="badge badge-green">Selesai</span></td><td>Normal</td></tr>
+            <tr><td>01/06/2026</td><td><span class="badge badge-green">Shift B</span></td><td>Rudi Prasetyo</td><td>120 ton | Lap 2: 1.300 °C</td><td><span class="badge badge-green">Selesai</span></td><td>Normal</td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div>
+    <div id="kalsinasi-tugas" class="tab-pane">
+      <div class="card"><div class="card-body">
+        <div class="task-item"><input type="checkbox" checked><div class="task-desc">Verifikasi parameter profil suhu 8 lapisan furnace</div><div class="task-progress-bg"><div class="task-progress-fill" style="width:100%"></div></div></div>
+        <div class="task-item"><input type="checkbox" checked><div class="task-desc">Pemeriksaan ketebalan refractory lining furnace #2</div><div class="task-progress-bg"><div class="task-progress-fill" style="width:65%; background:var(--amber)"></div></div></div>
+        <div class="task-item"><input type="checkbox" checked><div class="task-desc">Sampling CPC harian untuk Lab</div><div class="task-progress-bg"><div class="task-progress-fill" style="width:100%"></div></div></div>
+      </div></div>
+    </div>
+    <div id="kalsinasi-dokumen" class="tab-pane">
+      <div class="card"><div class="card-header">📂 Dokumen & Standar Operasional Kalsinasi</div><div class="card-body" style="padding:16px 0;">
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">📄</div><div style="flex:1"><div style="font-weight:600;font-size:13px">SOP Pengoperasian Vertical Shaft Furnace</div><div style="font-size:11px;color:var(--text3)">PDF · 1.2 MB · Standar Internal</div></div><span class="badge badge-green">Publik</span><button class="btn" style="background:var(--bg3)">Unduh</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">📄</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Laporan Kualitas CPC Bulan Lalu</div><div style="font-size:11px;color:var(--text3)">XLSX · 850 KB · Standar Internal</div></div><span class="badge badge-green">Publik</span><button class="btn" style="background:var(--bg3)">Unduh</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">🔒</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Parameter Teknis Bata Refractory</div><div style="font-size:11px;color:var(--text3)">PDF · 2.4 MB · Confidential</div></div><span class="badge badge-amber">Terbatas</span><button class="btn" style="background:var(--bg3)">Request Akses</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">📄</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Checklist Maintenance Furnace Harian</div><div style="font-size:11px;color:var(--text3)">XLSX · 120 KB · Form</div></div><span class="badge badge-green">Publik</span><button class="btn" style="background:var(--bg3)">Unduh</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">🔒</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Blueprint Aliran Gas Buang Furnace</div><div style="font-size:11px;color:var(--text3)">DWG · 15 MB · Engineering</div></div><span class="badge badge-amber">Terbatas</span><button class="btn" style="background:var(--bg3)">Request Akses</button></div>
+      </div></div>
+    </div>
+    <div id="kalsinasi-org" class="tab-pane">
+      <div class="org-grid">
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Ir. Sumarno, M.T.</h4><p>Dept Head</p></div></div><div class="org-meta-box"><span>📱 Ext 1101</span><span>✉️ sumarno@alamtri.com</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Budi Antoro</h4><p>Section Head</p></div></div><div class="org-meta-box"><span>📱 Ext 1102</span><span>✉️ budi.a@alamtri.com</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Hendra Satya</h4><p>Supervisor</p></div></div><div class="org-meta-box"><span>📱 CH 01</span><span>Shift A</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Rudi Prasetyo</h4><p>Supervisor</p></div></div><div class="org-meta-box"><span>📱 CH 01</span><span>Shift B</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Andi Wijaya</h4><p>Supervisor</p></div></div><div class="org-meta-box"><span>📱 CH 01</span><span>Shift C</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Siska N.</h4><p>Admin Dept</p></div></div><div class="org-meta-box"><span>📱 Ext 1103</span><span>Laporan Data</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👷</div><div class="org-info"><h4>Tim Furnace 1</h4><p>Worker</p></div></div><div class="org-meta-box"><span>📱 CH 02</span><span>Operator Lapangan</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👷</div><div class="org-info"><h4>Tim Furnace 2</h4><p>Worker</p></div></div><div class="org-meta-box"><span>📱 CH 02</span><span>Operator Lapangan</span></div></div>
+      </div>
+    </div>
+    <div id="kalsinasi-chat" class="tab-pane">
+      <div class="chat-area"><div class="chat-window">
+        <div class="chat-bubble-wrap"><div class="avatar">HS</div><div><div class="chat-user-meta"><span class="chat-user-role">Hendra Satya (SPV)</span> • 14:40</div><div class="chat-text-box">Tolong regu shift B perhatikan lapisan ke-8, suhu sempet nyentuh 940C.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">RP</div><div><div class="chat-user-meta"><span class="chat-user-role">Rudi Prasetyo (SPV)</span> • 14:55</div><div class="chat-text-box">Siap pak, serah terima shift dicatat. Gua sesuaikan laju umpan biar suhu naik ke 1050C.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">BA</div><div><div class="chat-user-meta"><span class="chat-user-role">Budi Antoro (Sect Head)</span> • 15:10</div><div class="chat-text-box">Lapisan ke-2 posisinya gimana sekarang?</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">RP</div><div><div class="chat-user-meta"><span class="chat-user-role">Rudi Prasetyo (SPV)</span> • 15:15</div><div class="chat-text-box">Lapisan 2 stabil di 1300C pak, masuk range aman.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">SN</div><div><div class="chat-user-meta"><span class="chat-user-role">Siska N. (Admin)</span> • 15:30</div><div class="chat-text-box">Bapak-bapak, laporan produksi 350 ton hari ini tolong disubmit sebelum jam 16.00 ya.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">SM</div><div><div class="chat-user-meta"><span class="chat-user-role">Sumarno (Dept Head)</span> • 15:45</div><div class="chat-text-box">Oke, pastikan juga data ke Lab (Moisture & VM) dikirim sampelnya tepat waktu.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">AW</div><div><div class="chat-user-meta"><span class="chat-user-role">Andi Wijaya (SPV)</span> • 23:10</div><div class="chat-text-box">Sampel shift C udah disiapin, nunggu kurir Lab ambil.</div></div></div>
+      </div><div class="chat-bar-footer"><input type="text" placeholder="Ketik pesan..."><button class="btn btn-primary">Kirim</button></div></div>
+    </div>
+  </div>
+
+  <div id="page-molding" class="page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-icon" style="background:var(--amber-bg); color:var(--amber)">📦</div>
+        <div class="page-title"><h1>Departemen Molding</h1><p>Pencetakan Pasta Anoda Menjadi Green Anode Block</p></div>
+      </div>
+    </div>
+    <div class="sub-nav">
+      <button class="sub-nav-btn active" onclick="switchTab('molding','dash',this)">Dashboard</button>
+      <button class="sub-nav-btn" onclick="switchTab('molding','log',this)">Log Shift</button>
+      <button class="sub-nav-btn" onclick="switchTab('molding','tugas',this)">Pekerjaan Harian</button>
+      <button class="sub-nav-btn" onclick="switchTab('molding','dokumen',this)">Dokumen</button>
+      <button class="sub-nav-btn" onclick="switchTab('molding','org',this)">Struktur Personil</button>
+      <button class="sub-nav-btn" onclick="switchTab('molding','chat',this)">Chat Internal</button>
+    </div>
+    
+    <div id="molding-dash" class="tab-pane active" style="display:block;">
+      <div class="grid-4">
+        <div class="metric-card" style="border-top:3px solid var(--amber)"><div class="metric-label">Green Anode Dicetak</div><div class="metric-val val-amber">400 blok</div><div class="progress-bar-wrap"><div class="progress-fill" style="width:80%;background:var(--amber)"></div></div><div class="metric-sub">80% dari Target: 500 blok</div></div>
+        <div class="metric-card"><div class="metric-label">Aspal / Pitch Siap Olah</div><div class="metric-val">120 ton</div><div class="metric-sub">Suhu 160°C</div></div>
+        <div class="metric-card"><div class="metric-label">Berat Rata-rata Blok</div><div class="metric-val val-green">1.2 ton</div><div class="metric-sub">Spec: 1200 kg</div></div>
+        <div class="metric-card"><div class="metric-label">Reject Rate</div><div class="metric-val val-green">1.3 %</div><div class="metric-sub">Batas maks: 3%</div></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">📋 Log Shift Hari Ini</div>
+          <div class="card-body" style="padding:16px;">
+            <div class="preview-card shift-a"><div class="preview-header"><span class="preview-title">Shift A</span><span>SPV: Wahyu D.</span></div><div class="preview-desc">Pencetakan berjalan dengan berat rata-rata 1.2 ton per blok. Reject 6 blok akibat crack.</div><div class="preview-footer"><div class="preview-stats">Blok: 200 | Reject: 6</div><span class="badge badge-green">Selesai</span></div></div>
+            <div class="preview-card shift-b"><div class="preview-header"><span class="preview-title">Shift B</span><span>SPV: Agus S.</span></div><div class="preview-desc">Penyesuaian aspal cair ke 160°C. Zero reject shift ini.</div><div class="preview-footer"><div class="preview-stats">Blok: 200 | Reject: 0</div><span class="badge badge-green">Selesai</span></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">📊 Status Kapasitas Silo Material</div>
+          <div class="card-body" style="padding:0; overflow-x:auto;">
+            <table class="data-table">
+              <thead><tr><th>Tipe Material</th><th>Volume Aktual</th><th>Status Kapasitas</th></tr></thead>
+              <tbody>
+                <tr><td>CPC Silo Kasar</td><td>1.200 ton</td><td><span class="badge badge-green">Cukup</span></td></tr>
+                <tr><td>CPC Silo Medium</td><td>1.500 ton</td><td><span class="badge badge-green">Cukup</span></td></tr>
+                <tr><td>CPC Silo Sedang</td><td>800 ton</td><td><span class="badge badge-amber">Warning</span></td></tr>
+                <tr><td>Anode Butt (Daur Ulang)</td><td>450 ton</td><td><span class="badge badge-green">Cukup</span></td></tr>
+                <tr><td>Karbon Mentah</td><td>300 ton</td><td><span class="badge badge-blue">Standby</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div id="molding-log" class="tab-pane">
+      <div class="card"><div class="card-header">Log Operan Shift Digital Historis</div><div class="card-body" style="padding:0;overflow-x:auto;">
+        <table class="data-table">
+          <thead><tr><th>Tanggal</th><th>Shift</th><th>Pengawas</th><th>Blok Cetak</th><th>Status</th><th>Catatan Temuan</th></tr></thead>
+          <tbody>
+            <tr><td>03/06/2026</td><td><span class="badge badge-blue">Shift A</span></td><td>Wahyu Dewanto</td><td>200 (Reject: 6)</td><td><span class="badge badge-green">Selesai</span></td><td>Suhu pitch rendah</td></tr>
+            <tr><td>03/06/2026</td><td><span class="badge badge-green">Shift B</span></td><td>Agus Suprianto</td><td>200 (Reject: 0)</td><td><span class="badge badge-green">Selesai</span></td><td>Aman</td></tr>
+            <tr><td>02/06/2026</td><td><span class="badge badge-amber">Shift C</span></td><td>Bambang R.</td><td>100 (Reject: 0)</td><td><span class="badge badge-green">Selesai</span></td><td>PM Mesin Press</td></tr>
+            <tr><td>01/06/2026</td><td><span class="badge badge-blue">Shift A</span></td><td>Wahyu Dewanto</td><td>170 (Reject: 2)</td><td><span class="badge badge-green">Selesai</span></td><td>Aman</td></tr>
+            <tr><td>01/06/2026</td><td><span class="badge badge-green">Shift B</span></td><td>Agus Suprianto</td><td>180 (Reject: 0)</td><td><span class="badge badge-green">Selesai</span></td><td>Aman</td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div>
+    <div id="molding-tugas" class="tab-pane">
+      <div class="card"><div class="card-body">
+        <div class="task-item"><input type="checkbox" checked><div class="task-desc">Kalibrasi load cell timbangan pasta granular</div><div class="task-progress-bg"><div class="task-progress-fill" style="width:100%"></div></div></div>
+        <div class="task-item"><input type="checkbox" checked><div class="task-desc">Pengawasan viskositas aspal siap campur</div><div class="task-progress-bg"><div class="task-progress-fill" style="width:80%; background:var(--amber)"></div></div></div>
+        <div class="task-item"><input type="checkbox"><div class="task-desc">Pembersihan sisa pasta cetakan hidrolik</div><div class="task-progress-bg"><div class="task-progress-fill" style="width:20%; background:var(--red)"></div></div></div>
+      </div></div>
+    </div>
+    <div id="molding-dokumen" class="tab-pane">
+      <div class="card"><div class="card-header">📂 Dokumen & Standar Operasional Molding</div><div class="card-body" style="padding:16px 0;">
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">📄</div><div style="flex:1"><div style="font-weight:600;font-size:13px">SOP Mixing & Pressing Anoda</div><div style="font-size:11px;color:var(--text3)">PDF · 1.8 MB</div></div><span class="badge badge-green">Publik</span><button class="btn" style="background:var(--bg3)">Unduh</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">📄</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Data Kapasitas Silo Bulanan</div><div style="font-size:11px;color:var(--text3)">XLSX · 890 KB</div></div><span class="badge badge-green">Publik</span><button class="btn" style="background:var(--bg3)">Unduh</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">🔒</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Formula Komposisi Pasta Anoda</div><div style="font-size:11px;color:var(--text3)">PDF · 2.1 MB · Confidential</div></div><span class="badge badge-amber">Terbatas</span><button class="btn" style="background:var(--bg3)">Request Akses</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">📄</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Manual Operasional Mesin Press 1.2 Ton</div><div style="font-size:11px;color:var(--text3)">PDF · 5.5 MB</div></div><span class="badge badge-green">Publik</span><button class="btn" style="background:var(--bg3)">Unduh</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">🔒</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Kontrak Suplai Aspal/Pitch</div><div style="font-size:11px;color:var(--text3)">PDF · 1.0 MB · Commercial</div></div><span class="badge badge-amber">Terbatas</span><button class="btn" style="background:var(--bg3)">Request Akses</button></div>
+      </div></div>
+    </div>
+    <div id="molding-org" class="tab-pane">
+      <div class="org-grid">
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Ir. Bambang W.</h4><p>Dept Head</p></div></div><div class="org-meta-box"><span>📱 Ext 1201</span><span>✉️ bambang@alamtri.com</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Anton Sugito</h4><p>Section Head</p></div></div><div class="org-meta-box"><span>📱 Ext 1202</span><span>✉️ anton@alamtri.com</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Wahyu Dewanto</h4><p>Supervisor</p></div></div><div class="org-meta-box"><span>📱 CH 03</span><span>Shift A</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Agus Suprianto</h4><p>Supervisor</p></div></div><div class="org-meta-box"><span>📱 CH 03</span><span>Shift B</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Bambang R.</h4><p>Supervisor</p></div></div><div class="org-meta-box"><span>📱 CH 03</span><span>Shift C</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Rina P.</h4><p>Admin Dept</p></div></div><div class="org-meta-box"><span>📱 Ext 1203</span><span>Laporan Data</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👷</div><div class="org-info"><h4>Tim Silo</h4><p>Worker</p></div></div><div class="org-meta-box"><span>📱 CH 04</span><span>Operator Bahan</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👷</div><div class="org-info"><h4>Tim Pressing</h4><p>Worker</p></div></div><div class="org-meta-box"><span>📱 CH 04</span><span>Operator Cetak</span></div></div>
+      </div>
+    </div>
+    <div id="molding-chat" class="tab-pane">
+      <div class="chat-area"><div class="chat-window">
+        <div class="chat-bubble-wrap"><div class="avatar">WD</div><div><div class="chat-user-meta"><span class="chat-user-role">Wahyu Dewanto (SPV)</span> • 14:50</div><div class="chat-text-box">Shift B tolong awasi pemanas tangki aspal, aliran agak macet bikin crack tadi pagi.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">AS</div><div><div class="chat-user-meta"><span class="chat-user-role">Agus Suprianto (SPV)</span> • 15:05</div><div class="chat-text-box">Udah gua setel valvenya bang, aman sekarang. Suhu aspal udah di 160C.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">AS</div><div><div class="chat-user-meta"><span class="chat-user-role">Anton Sugito (Sect Head)</span> • 15:20</div><div class="chat-text-box">Pastikan berat rata-rata blok pas di 1.2 ton, QC udah komplain kemaren.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">BR</div><div><div class="chat-user-meta"><span class="chat-user-role">Bambang R. (SPV)</span> • 15:25</div><div class="chat-text-box">Siap pak, timbangan hopper untuk CPC kasar dan medium udah dikalibrasi ulang.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">RP</div><div><div class="chat-user-meta"><span class="chat-user-role">Rina P. (Admin)</span> • 15:30</div><div class="chat-text-box">Data reject tolong dipisah ya alasannya (crack vs weight) buat laporan harian.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">WD</div><div><div class="chat-user-meta"><span class="chat-user-role">Wahyu Dewanto (SPV)</span> • 15:35</div><div class="chat-text-box">Udah diinput di form digital mbak, tinggal ditarik aja. Total blok cetak 400 hari ini.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">BW</div><div><div class="chat-user-meta"><span class="chat-user-role">Bambang Wijaya (Dept Head)</span> • 16:00</div><div class="chat-text-box">Bagus, pertahankan reject rate di bawah 2% minggu ini.</div></div></div>
+      </div><div class="chat-bar-footer"><input type="text" placeholder="Ketik pesan..."><button class="btn btn-primary">Kirim</button></div></div>
+    </div>
+  </div>
+
+  <div id="page-baking" class="page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-icon" style="background:var(--amber-bg); color:var(--amber)">🌡️</div>
+        <div class="page-title"><h1>Departemen Baking</h1><p>Sistem Ring Furnace — Pembakaran Anoda 36 Jam</p></div>
+      </div>
+    </div>
+    <div class="sub-nav">
+      <button class="sub-nav-btn active" onclick="switchTab('baking','dash',this)">Dashboard</button>
+      <button class="sub-nav-btn" onclick="switchTab('baking','log',this)">Log Shift</button>
+      <button class="sub-nav-btn" onclick="switchTab('baking','tugas',this)">Pekerjaan Harian</button>
+      <button class="sub-nav-btn" onclick="switchTab('baking','dokumen',this)">Dokumen</button>
+      <button class="sub-nav-btn" onclick="switchTab('baking','org',this)">Struktur Personil</button>
+      <button class="sub-nav-btn" onclick="switchTab('baking','chat',this)">Chat Internal</button>
+    </div>
+    
+    <div id="baking-dash" class="tab-pane active" style="display:block;">
+      <div class="grid-4">
+        <div class="metric-card" style="border-top:3px solid var(--amber)"><div class="metric-label">Produksi Harian</div><div class="metric-val val-amber">400 blok</div><div class="progress-bar-wrap"><div class="progress-fill" style="width:88.8%;background:var(--amber)"></div></div><div class="metric-sub">88.8% dari Target 450 blok</div></div>
+        <div class="metric-card"><div class="metric-label">Waktu Baking</div><div class="metric-val val-blue">36 Jam</div><div class="metric-sub">Siklus Pembakaran Penuh</div></div>
+        <div class="metric-card"><div class="metric-label">Kategori Bagus (A / 合格)</div><div class="metric-val val-green">385 blok</div><div class="metric-sub">Lulus Standar Kualitas</div></div>
+        <div class="metric-card"><div class="metric-label">Kategori Reject (X / 废块)</div><div class="metric-val val-red">15 blok</div><div class="metric-sub">Afkir / Dibuang</div></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">📋 Log Shift Hari Ini</div>
+          <div class="card-body" style="padding:16px;">
+            <div class="preview-card shift-a"><div class="preview-header"><span class="preview-title">Shift A</span><span>SPV: Fajar N.</span></div><div class="preview-desc">Pengisian area pre-heat berjalan lancar. 200 blok matang sukses diangkat.</div><div class="preview-footer"><div class="preview-stats">Output: 200 Unit | Target: Tercapai</div><span class="badge badge-green">Selesai</span></div></div>
+            <div class="preview-card shift-b"><div class="preview-header"><span class="preview-title">Shift B</span><span>SPV: Hani S.</span></div><div class="preview-desc">Bongkar area pendinginan, transfer sisa 200 blok ke area penumpukan Rodding.</div><div class="preview-footer"><div class="preview-stats">Output: 200 Unit | Target: Tercapai</div><span class="badge badge-green">Selesai</span></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">📍 Status 60 Baris Pembakaran (Pit)</div>
+          <div class="card-body" style="padding:0; overflow-x:auto;">
+            <table class="data-table">
+              <thead><tr><th>SEKSI BARIS</th><th>RANGE SUHU</th><th>FASE AKTUAL</th><th>KETERANGAN</th></tr></thead>
+              <tbody>
+                <tr><td>Baris 01 - 15</td><td>25 - 400 °C</td><td>Pre-heat Zone</td><td><span class="badge badge-blue">Warming up</span></td></tr>
+                <tr><td>Baris 16 - 30</td><td>400 - 900 °C</td><td>Heating Zone</td><td><span class="badge badge-amber">Ramp up</span></td></tr>
+                <tr><td>Baris 31 - 45</td><td>900 - 1.120 °C</td><td>Self Cooling Zone</td><td><span class="badge badge-red">Fire phase</span></td></tr>
+                <tr><td>Baris 46 - 60</td><td>1.120 - 300 °C</td><td>Force Cooling Zone</td><td><span class="badge badge-green">Safe to pull</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="baking-log" class="tab-pane">
+      <div class="card"><div class="card-header">Log Operan Shift Digital Historis</div><div class="card-body" style="padding:0;overflow-x:auto;">
+        <table class="data-table">
+          <thead><tr><th>Tanggal</th><th>Shift</th><th>Pengawas</th><th>Blok Output</th><th>Status</th><th>Catatan Temuan</th></tr></thead>
+          <tbody>
+            <tr><td>03/06/2026</td><td><span class="badge badge-blue">Shift A</span></td><td>Fajar Nugraha</td><td>200 blok</td><td><span class="badge badge-green">Selesai</span></td><td>Loading pit berjalan lancar</td></tr>
+            <tr><td>03/06/2026</td><td><span class="badge badge-green">Shift B</span></td><td>Hani Sutrisno</td><td>200 blok</td><td><span class="badge badge-green">Selesai</span></td><td>Bongkar pit area cooling</td></tr>
+            <tr><td>02/06/2026</td><td><span class="badge badge-amber">Shift C</span></td><td>Joko Anwar</td><td>100 blok</td><td><span class="badge badge-green">Selesai</span></td><td>Pemantauan draft pressure</td></tr>
+            <tr><td>02/06/2026</td><td><span class="badge badge-blue">Shift A</span></td><td>Fajar Nugraha</td><td>180 blok</td><td><span class="badge badge-green">Selesai</span></td><td>Aman</td></tr>
+            <tr><td>02/06/2026</td><td><span class="badge badge-green">Shift B</span></td><td>Hani Sutrisno</td><td>200 blok</td><td><span class="badge badge-green">Selesai</span></td><td>Aman</td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div>
+    <div id="baking-tugas" class="tab-pane">
+      <div class="card"><div class="card-body">
+        <div class="task-item"><input type="checkbox" checked><div class="task-desc">Siklus monitoring 36 jam kurva pembakaran gas</div><div class="task-progress-bg"><div class="task-progress-fill" style="width:100%"></div></div></div>
+        <div class="task-item"><input type="checkbox" checked><div class="task-desc">Pemilahan Kategori Anoda (A, B, X)</div><div class="task-progress-bg"><div class="task-progress-fill" style="width:60%; background:var(--amber)"></div></div></div>
+      </div></div>
+    </div>
+    <div id="baking-dokumen" class="tab-pane">
+      <div class="card"><div class="card-header">📂 Dokumen & Standar Operasional Baking</div><div class="card-body" style="padding:16px 0;">
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">📄</div><div style="flex:1"><div style="font-weight:600;font-size:13px">SOP Kendali Kurva Termal Ring Furnace</div><div style="font-size:11px;color:var(--text3)">PDF · 2.1 MB</div></div><span class="badge badge-green">Publik</span><button class="btn" style="background:var(--bg3)">Unduh</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">📄</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Log Suhu Area Bulanan</div><div style="font-size:11px;color:var(--text3)">XLSX · 1.5 MB</div></div><span class="badge badge-green">Publik</span><button class="btn" style="background:var(--bg3)">Unduh</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">🔒</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Kriteria Lulus Kategori A, B, X (Proprietary)</div><div style="font-size:11px;color:var(--text3)">PDF · 3.0 MB · Confidential</div></div><span class="badge badge-amber">Terbatas</span><button class="btn" style="background:var(--bg3)">Request Akses</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">📄</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Instruksi Kerja Pemuatan PTM Crane</div><div style="font-size:11px;color:var(--text3)">PDF · 1.8 MB</div></div><span class="badge badge-green">Publik</span><button class="btn" style="background:var(--bg3)">Unduh</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">🔒</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Laporan Konsumsi Gas Alam Bulanan</div><div style="font-size:11px;color:var(--text3)">XLSX · 450 KB · Finance</div></div><span class="badge badge-amber">Terbatas</span><button class="btn" style="background:var(--bg3)">Request Akses</button></div>
+      </div></div>
+    </div>
+    <div id="baking-org" class="tab-pane">
+      <div class="org-grid">
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Ir. Siti Rahayu</h4><p>Dept Head</p></div></div><div class="org-meta-box"><span>📱 Ext 1301</span></div><div class="org-foot">Kualitas Baking</div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Fajar Nugraha</h4><p>Section Head</p></div></div><div class="org-meta-box"><span>📱 Ext 1302</span></div><div class="org-foot">PJ PTM</div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Hani Sutrisno</h4><p>Supervisor</p></div></div><div class="org-meta-box"><span>📱 CH 05</span></div><div class="org-foot">Shift A</div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Joko Anwar</h4><p>Supervisor</p></div></div><div class="org-meta-box"><span>📱 CH 05</span></div><div class="org-foot">Shift B</div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Dedi M.</h4><p>Supervisor</p></div></div><div class="org-meta-box"><span>📱 CH 05</span></div><div class="org-foot">Shift C</div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Lia M.</h4><p>Admin Dept</p></div></div><div class="org-meta-box"><span>📱 Ext 1303</span></div><div class="org-foot">Laporan Data</div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👷</div><div class="org-info"><h4>Tim Firing</h4><p>Worker</p></div></div><div class="org-meta-box"><span>📱 CH 06</span></div><div class="org-foot">Operator Burner</div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👷</div><div class="org-info"><h4>Tim PTM Crane</h4><p>Worker</p></div></div><div class="org-meta-box"><span>📱 CH 06</span></div><div class="org-foot">Operator Angkat</div></div>
+      </div>
+    </div>
+    <div id="baking-chat" class="tab-pane">
+      <div class="chat-area"><div class="chat-window">
+        <div class="chat-bubble-wrap"><div class="avatar">HS</div><div><div class="chat-user-meta"><span class="chat-user-role">Hani Sutrisno (SPV)</span> • 13:10</div><div class="chat-text-box">Baris 16-30 di Heating Zone kurva suhu sudah mencapai peaknya, tahan 36 jam.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">JA</div><div><div class="chat-user-meta"><span class="chat-user-role">Joko Anwar (SPV)</span> • 13:15</div><div class="chat-text-box">Di-copy pak. Tim shift B siap mantau draft pressure-nya di area force cooling.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">FN</div><div><div class="chat-user-meta"><span class="chat-user-role">Fajar Nugraha (Sect Head)</span> • 13:30</div><div class="chat-text-box">Dari 400 blok matang hari ini, berapa yang masuk Kategori B (Konsiderasi)?</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">JA</div><div><div class="chat-user-meta"><span class="chat-user-role">Joko Anwar (SPV)</span> • 13:35</div><div class="chat-text-box">Ada 15 blok pak, sisanya 380 Kategori A (Bagus), dan 5 blok Kategori X (Reject).</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">LM</div><div><div class="chat-user-meta"><span class="chat-user-role">Lia M. (Admin)</span> • 14:00</div><div class="chat-text-box">Bapak-bapak, data blok kategori X udah saya masukin ke form pengembalian ke Molding ya.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">HS</div><div><div class="chat-user-meta"><span class="chat-user-role">Hani Sutrisno (SPV)</span> • 14:15</div><div class="chat-text-box">Siap mbak. Tim PTM tolong siapin crane buat angkat baris 46-60 besok pagi.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">SR</div><div><div class="chat-user-meta"><span class="chat-user-role">Siti Rahayu (Dept Head)</span> • 15:00</div><div class="chat-text-box">Pastikan pendinginan gradual, jangan sampai bloknya crack karena thermal shock pas kena force cooling.</div></div></div>
+      </div><div class="chat-bar-footer"><input type="text" placeholder="Ketik pesan..."><button class="btn btn-primary">Kirim</button></div></div>
+    </div>
+  </div>
+
+  <div id="page-rodding" class="page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-icon" style="background:var(--blue-bg); color:var(--accent)">⚡</div>
+        <div class="page-title"><h1>Departemen Rodding</h1><p>Pemasangan Stub & Konduktor Katoda/Anoda</p></div>
+      </div>
+    </div>
+    <div class="sub-nav">
+      <button class="sub-nav-btn active" onclick="switchTab('rodding','dash',this)">Dashboard</button>
+      <button class="sub-nav-btn" onclick="switchTab('rodding','log',this)">Log Shift</button>
+      <button class="sub-nav-btn" onclick="switchTab('rodding','tugas',this)">Pekerjaan Harian</button>
+      <button class="sub-nav-btn" onclick="switchTab('rodding','dokumen',this)">Dokumen</button>
+      <button class="sub-nav-btn" onclick="switchTab('rodding','org',this)">Struktur Personil</button>
+      <button class="sub-nav-btn" onclick="switchTab('rodding','chat',this)">Chat Internal</button>
+    </div>
+    
+    <div id="rodding-dash" class="tab-pane active" style="display:block;">
+      <div class="grid-4">
+        <div class="metric-card" style="border-top:3px solid var(--amber)"><div class="metric-label">Berhasil Rodding</div><div class="metric-val val-amber">400 unit</div><div class="progress-bar-wrap"><div class="progress-fill" style="width:71%;background:var(--amber)"></div></div><div class="metric-sub">71% dari Target 560/hari</div></div>
+        <div class="metric-card"><div class="metric-label">Suplai Ke Potroom</div><div class="metric-val val-blue">380 unit</div><div class="metric-sub">Kondisi Aman</div></div>
+        <div class="metric-card"><div class="metric-label">Reject Stub</div><div class="metric-val val-amber">4 unit</div><div class="metric-sub">Toleransi 2%</div></div>
+        <div class="metric-card"><div class="metric-label">Carbon Daur Ulang</div><div class="metric-val">125 ton</div><div class="metric-sub">Dari butts</div></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">📋 Log Shift Hari Ini</div>
+          <div class="card-body" style="padding:16px;">
+            <div class="preview-card shift-a"><div class="preview-header"><span class="preview-title">Shift A</span><span>SPV: Doni K.</span></div><div class="preview-desc">Mesin casting #2 seal bocor, dialihkan ke lini cadangan. Target terhambat.</div><div class="preview-footer"><div class="preview-stats">Output: 200 Unit | Mesin: 3/4</div><span class="badge badge-amber">Gangguan</span></div></div>
+            <div class="preview-card shift-b"><div class="preview-header"><span class="preview-title">Shift B</span><span>SPV: Rika A.</span></div><div class="preview-desc">Suplai besi cair konduktor aman terkendali. Lanjut pakai 3 mesin.</div><div class="preview-footer"><div class="preview-stats">Output: 200 Unit | Mesin: 3/4</div><span class="badge badge-green">Selesai</span></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">📦 Stok Anoda (Data Distribusi & Status)</div>
+          <div class="card-body" style="padding:0; overflow-x:auto;">
+            <table class="data-table">
+              <thead><tr><th>TIPE</th><th>STOK</th><th>STATUS</th></tr></thead>
+              <tbody>
+                <tr><td>Baked Anode (belum rod)</td><td>156 blok</td><td><span class="badge badge-green">Cukup</span></td></tr>
+                <tr><td>Rodded Anode (siap pakai)</td><td>843 unit</td><td><span class="badge badge-green">Cukup</span></td></tr>
+                <tr><td>Spent Anode (dari pot)</td><td>210 unit</td><td><span class="badge badge-blue">Proses</span></td></tr>
+                <tr><td>Yoke (siap casting)</td><td>320 unit</td><td><span class="badge badge-green">Cukup</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="rodding-log" class="tab-pane">
+      <div class="card"><div class="card-header">Log Operan Shift Digital Historis</div><div class="card-body" style="padding:0;overflow-x:auto;">
+        <table class="data-table">
+          <thead><tr><th>Tanggal</th><th>Shift</th><th>Pengawas</th><th>Unit Rodded</th><th>Status</th><th>Catatan Temuan</th></tr></thead>
+          <tbody>
+            <tr><td>03/06/2026</td><td><span class="badge badge-blue">Shift A</span></td><td>Doni K.</td><td>200 Unit</td><td><span class="badge badge-green">Selesai</span></td><td>Mesin #2 bocor</td></tr>
+            <tr><td>03/06/2026</td><td><span class="badge badge-green">Shift B</span></td><td>Rika A.</td><td>200 Unit</td><td><span class="badge badge-green">Selesai</span></td><td>Aman</td></tr>
+            <tr><td>02/06/2026</td><td><span class="badge badge-amber">Shift C</span></td><td>Yudi P.</td><td>100 Unit</td><td><span class="badge badge-green">Selesai</span></td><td>Perbaikan seal</td></tr>
+            <tr><td>02/06/2026</td><td><span class="badge badge-blue">Shift A</span></td><td>Doni K.</td><td>280 Unit</td><td><span class="badge badge-green">Selesai</span></td><td>Normal</td></tr>
+            <tr><td>02/06/2026</td><td><span class="badge badge-green">Shift B</span></td><td>Rika A.</td><td>280 Unit</td><td><span class="badge badge-green">Selesai</span></td><td>Aman</td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div>
+    <div id="rodding-tugas" class="tab-pane">
+      <div class="card"><div class="card-body">
+        <div class="task-item"><input type="checkbox" checked><div class="task-desc">Perbaikan mekanikal sealing unit casting #2</div><div class="task-progress-bg"><div class="task-progress-fill" style="width:45%; background:var(--amber)"></div></div></div>
+        <div class="task-item"><input type="checkbox" checked><div class="task-desc">Pembersihan sisa kerak bath dari butts</div><div class="task-progress-bg"><div class="task-progress-fill" style="width:100%"></div></div></div>
+      </div></div>
+    </div>
+    <div id="rodding-dokumen" class="tab-pane">
+      <div class="card"><div class="card-header">📂 Dokumen & Standar Operasional Rodding</div><div class="card-body" style="padding:16px 0;">
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">📄</div><div style="flex:1"><div style="font-weight:600;font-size:13px">SOP Pengelasan Konduktor Stub Tembaga-Besi</div><div style="font-size:11px;color:var(--text3)">PDF · 2.5 MB</div></div><span class="badge badge-green">Publik</span><button class="btn" style="background:var(--bg3)">Unduh</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">📄</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Prosedur Daur Ulang Elemen Karbon Sisa (Butts)</div><div style="font-size:11px;color:var(--text3)">PDF · 1.5 MB</div></div><span class="badge badge-green">Publik</span><button class="btn" style="background:var(--bg3)">Unduh</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">📄</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Laporan Defect Rodding Harian</div><div style="font-size:11px;color:var(--text3)">XLSX · 1.0 MB</div></div><span class="badge badge-green">Publik</span><button class="btn" style="background:var(--bg3)">Unduh</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">🔒</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Spesifikasi Material Yoke Cast Iron</div><div style="font-size:11px;color:var(--text3)">PDF · 2.0 MB · Engineering</div></div><span class="badge badge-amber">Terbatas</span><button class="btn" style="background:var(--bg3)">Request Akses</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">🔒</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Log Maintenance Mesin Casting #2</div><div style="font-size:11px;color:var(--text3)">PDF · 800 KB · Maintenance</div></div><span class="badge badge-amber">Terbatas</span><button class="btn" style="background:var(--bg3)">Request Akses</button></div>
+      </div></div>
+    </div>
+    <div id="rodding-org" class="tab-pane">
+      <div class="org-grid">
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Ir. Dedi Kusuma</h4><p>Dept Head</p></div></div><div class="org-meta-box"><span>📱 Ext 1401</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Dimas Anggara</h4><p>Section Head</p></div></div><div class="org-meta-box"><span>📱 Ext 1402</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Doni Kusuma</h4><p>Supervisor</p></div></div><div class="org-meta-box"><span>📱 CH 07</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Rika Amelia</h4><p>Supervisor</p></div></div><div class="org-meta-box"><span>📱 CH 07</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Yudi Prasetyo</h4><p>Supervisor</p></div></div><div class="org-meta-box"><span>📱 CH 07</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Maya S.</h4><p>Admin Dept</p></div></div><div class="org-meta-box"><span>📱 Ext 1403</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👷</div><div class="org-info"><h4>Tim Iron Casting</h4><p>Worker</p></div></div><div class="org-meta-box"><span>📱 CH 08</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👷</div><div class="org-info"><h4>Tim Butt Stripping</h4><p>Worker</p></div></div><div class="org-meta-box"><span>📱 CH 08</span></div></div>
+      </div>
+    </div>
+    <div id="rodding-chat" class="tab-pane">
+      <div class="chat-area"><div class="chat-window">
+        <div class="chat-bubble-wrap"><div class="avatar">DK</div><div><div class="chat-user-meta"><span class="chat-user-role">Doni Kusuma (SPV)</span> • 16:22</div><div class="chat-text-box">Target shift 280 unit per shift ya, jangan sampai molor, potroom butuh cepat.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">DA</div><div><div class="chat-user-meta"><span class="chat-user-role">Dimas Anggara (Sect Head)</span> • 16:25</div><div class="chat-text-box">Mesin #2 lagi di sealing ulang. Pakai 3 mesin induksi dulu aja, stok yoke masih 320 unit kok.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">RA</div><div><div class="chat-user-meta"><span class="chat-user-role">Rika Amelia (SPV)</span> • 16:30</div><div class="chat-text-box">Stok thimble masih ada 2400 pcs, aman buat 3 hari ke depan.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">YP</div><div><div class="chat-user-meta"><span class="chat-user-role">Yudi Prasetyo (SPV)</span> • 16:35</div><div class="chat-text-box">Siap, anak-anak stripping lagi bersihin kerak bath dari butts sisa tarikan kemarin.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">MS</div><div><div class="chat-user-meta"><span class="chat-user-role">Maya S. (Admin)</span> • 16:40</div><div class="chat-text-box">Bapak-bapak, tolong data reject stub hari ini difotoin juga ya buat lampiran QA.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">DK</div><div><div class="chat-user-meta"><span class="chat-user-role">Dedi Kusuma (Dept Head)</span> • 17:00</div><div class="chat-text-box">Pastikan rodded anode yang dikirim ke potroom yoke-nya bener-bener kering, jangan ada moisture. Bahaya ledakan steam.</div></div></div>
+      </div><div class="chat-bar-footer"><input type="text" placeholder="Ketik pesan..."><button class="btn btn-primary">Kirim</button></div></div>
+    </div>
+  </div>
+
+  <div id="page-electrical" class="page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-icon" style="background:var(--amber-bg); color:var(--amber)">🔌</div>
+        <div class="page-title"><h1>Power – Electrical</h1><p>Sistem Suplai Energi Listrik Tegangan Tinggi Arus DC 500 kA</p></div>
+      </div>
+    </div>
+    <div class="sub-nav">
+      <button class="sub-nav-btn active" onclick="switchTab('electrical','dash',this)">Dashboard</button>
+      <button class="sub-nav-btn" onclick="switchTab('electrical','log',this)">Log Shift</button>
+      <button class="sub-nav-btn" onclick="switchTab('electrical','tugas',this)">Pekerjaan Harian</button>
+      <button class="sub-nav-btn" onclick="switchTab('electrical','dokumen',this)">Dokumen</button>
+      <button class="sub-nav-btn" onclick="switchTab('electrical','org',this)">Struktur Personil</button>
+      <button class="sub-nav-btn" onclick="switchTab('electrical','chat',this)">Chat Internal</button>
+    </div>
+    
+    <div id="electrical-dash" class="tab-pane active" style="display:block;">
+      <div class="grid-4">
+        <div class="metric-card"><div class="metric-label">Arus Operasi Rata-rata</div><div class="metric-val val-blue">71.4 kA</div><div class="metric-sub">Per Rectifier Unit</div></div>
+        <div class="metric-card"><div class="metric-label">Rectifier Aktif</div><div class="metric-val val-amber">7/8 Unit</div><div class="metric-sub">Recti 8 Tahap Proyek</div></div>
+        <div class="metric-card"><div class="metric-label">Efisiensi Rectifier</div><div class="metric-val val-green">97.5 %</div><div class="metric-sub">Seragam tiap Unit</div></div>
+        <div class="metric-card"><div class="metric-label">Total Arus Potline</div><div class="metric-val">500 kA</div><div class="metric-sub">Sesuai Setpoint</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header">⚡ Status 8 Rectifier Unit Transformer</div>
+        <div class="card-body" style="padding:0; overflow-x:auto;">
+          <table class="data-table">
+            <thead><tr><th>UNIT RECTIFIER</th><th>STATUS KONDISI</th><th>ARUS (KA)</th><th>EFISIENSI (%)</th></tr></thead>
+            <tbody>
+              <tr><td>Recti 1</td><td><span class="badge badge-green">Normal Operasi</span></td><td>71.4</td><td>97.5%</td></tr>
+              <tr><td>Recti 2</td><td><span class="badge badge-green">Normal Operasi</span></td><td>71.4</td><td>97.5%</td></tr>
+              <tr><td>Recti 3</td><td><span class="badge badge-green">Normal Operasi</span></td><td>71.4</td><td>97.5%</td></tr>
+              <tr><td>Recti 4</td><td><span class="badge badge-green">Normal Operasi</span></td><td>71.4</td><td>97.5%</td></tr>
+              <tr><td>Recti 5</td><td><span class="badge badge-green">Normal Operasi</span></td><td>71.4</td><td>97.5%</td></tr>
+              <tr><td>Recti 6</td><td><span class="badge badge-green">Normal Operasi</span></td><td>71.4</td><td>97.5%</td></tr>
+              <tr><td>Recti 7</td><td><span class="badge badge-green">Normal Operasi</span></td><td>71.6</td><td>97.5%</td></tr>
+              <tr><td>Recti 8</td><td><span class="badge badge-amber">Proyek Penyalaan</span></td><td>0.0</td><td>0.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    
+    <div id="electrical-log" class="tab-pane">
+      <div class="card"><div class="card-header">Log Operan Shift Digital Historis</div><div class="card-body" style="padding:0;overflow-x:auto;">
+        <table class="data-table">
+          <thead><tr><th>Tanggal</th><th>Shift</th><th>Pengawas</th><th>Arus Total</th><th>Status</th><th>Catatan Temuan</th></tr></thead>
+          <tbody>
+            <tr><td>03/06/2026</td><td><span class="badge badge-blue">Shift A</span></td><td>M. Faruq</td><td>500 kA</td><td><span class="badge badge-green">Selesai</span></td><td>Aman, tuning harmonik</td></tr>
+            <tr><td>03/06/2026</td><td><span class="badge badge-green">Shift B</span></td><td>Sandi R.</td><td>500 kA</td><td><span class="badge badge-green">Selesai</span></td><td>Busbar 72C</td></tr>
+            <tr><td>02/06/2026</td><td><span class="badge badge-amber">Shift C</span></td><td>Yanto W.</td><td>500 kA</td><td><span class="badge badge-green">Selesai</span></td><td>Inspeksi trafo malam</td></tr>
+            <tr><td>02/06/2026</td><td><span class="badge badge-blue">Shift A</span></td><td>Eko Prasetyo</td><td>500 kA</td><td><span class="badge badge-green">Selesai</span></td><td>Uji proteksi relay</td></tr>
+            <tr><td>02/06/2026</td><td><span class="badge badge-green">Shift B</span></td><td>M. Faruq</td><td>500 kA</td><td><span class="badge badge-green">Selesai</span></td><td>Normal</td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div>
+    <div id="electrical-tugas" class="tab-pane">
+      <div class="card"><div class="card-body">
+        <div class="task-item"><input type="checkbox" checked><div class="task-desc">Proyek Penyalaan Tahap Awal Rectifier 8</div><div class="task-progress-bg"><div class="task-progress-fill" style="width:30%; background:var(--amber)"></div></div></div>
+        <div class="task-item"><input type="checkbox" checked><div class="task-desc">Pemantauan drop tegangan busbar barat</div><div class="task-progress-bg"><div class="task-progress-fill" style="width:70%; background:var(--amber)"></div></div></div>
+        <div class="task-item"><input type="checkbox" checked><div class="task-desc">Pengecekan keandalan isolasi trafo rektifier</div><div class="task-progress-bg"><div class="task-progress-fill" style="width:100%"></div></div></div>
+      </div></div>
+    </div>
+    <div id="electrical-dokumen" class="tab-pane">
+      <div class="card"><div class="card-header">📂 Dokumen & Standar Operasional Electrical</div><div class="card-body" style="padding:16px 0;">
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">📄</div><div style="flex:1"><div style="font-weight:600;font-size:13px">SOP Pemeliharaan Rectifier Arus Tinggi</div><div style="font-size:11px;color:var(--text3)">PDF · 3.5 MB</div></div><span class="badge badge-green">Publik</span><button class="btn" style="background:var(--bg3)">Unduh</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">📄</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Laporan Inspeksi Trafo Gardu Induk</div><div style="font-size:11px;color:var(--text3)">PDF · 1.1 MB</div></div><span class="badge badge-green">Publik</span><button class="btn" style="background:var(--bg3)">Unduh</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">🔒</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Blueprint Diagram Wiring Busbar SY500</div><div style="font-size:11px;color:var(--text3)">DWG · 12 MB · Confidential</div></div><span class="badge badge-amber">Terbatas</span><button class="btn" style="background:var(--bg3)">Request Akses</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">📄</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Buku Manual Relay Proteksi</div><div style="font-size:11px;color:var(--text3)">PDF · 8.5 MB</div></div><span class="badge badge-green">Publik</span><button class="btn" style="background:var(--bg3)">Unduh</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">🔒</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Jadwal Proyek Penyalaan Recti 8</div><div style="font-size:11px;color:var(--text3)">XLSX · 500 KB · Engineering Only</div></div><span class="badge badge-amber">Terbatas</span><button class="btn" style="background:var(--bg3)">Request Akses</button></div>
+      </div></div>
+    </div>
+    <div id="electrical-org" class="tab-pane">
+      <div class="org-grid">
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Ir. Budi Santoso</h4><p>Dept Head</p></div></div><div class="org-meta-box"><span>📱 Ext 1501</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>M. Faruq</h4><p>Section Head</p></div></div><div class="org-meta-box"><span>📱 Ext 1502</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Sandi R.</h4><p>Supervisor</p></div></div><div class="org-meta-box"><span>📱 CH 09</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Yanto W.</h4><p>Supervisor</p></div></div><div class="org-meta-box"><span>📱 CH 09</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Eko Prasetyo</h4><p>Supervisor</p></div></div><div class="org-meta-box"><span>📱 CH 09</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Rina T.</h4><p>Admin Dept</p></div></div><div class="org-meta-box"><span>📱 Ext 1503</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👷</div><div class="org-info"><h4>Tim Gardu Induk</h4><p>Worker</p></div></div><div class="org-meta-box"><span>📱 CH 10</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👷</div><div class="org-info"><h4>Tim Busbar</h4><p>Worker</p></div></div><div class="org-meta-box"><span>📱 CH 10</span></div></div>
+      </div>
+    </div>
+    <div id="electrical-chat" class="tab-pane">
+      <div class="chat-area"><div class="chat-window">
+        <div class="chat-bubble-wrap"><div class="avatar">MF</div><div><div class="chat-user-meta"><span class="chat-user-role">M. Faruq (Sect Head)</span> • 11:45</div><div class="chat-text-box">Progres penyalaan Recti 8 udah sampai mana tim?</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">SR</div><div><div class="chat-user-meta"><span class="chat-user-role">Sandi R. (SPV)</span> • 12:00</div><div class="chat-text-box">Lagi narik kabel kontrol pak, mekanikal trafo udah duduk manis.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">YW</div><div><div class="chat-user-meta"><span class="chat-user-role">Yanto W. (SPV)</span> • 12:15</div><div class="chat-text-box">Arus potline saat ini disuplai Recti 1-7, masing-masing nanggung pas 71.4 kA, total 500 kA persis.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">BS</div><div><div class="chat-user-meta"><span class="chat-user-role">Budi Santoso (Dept Head)</span> • 12:20</div><div class="chat-text-box">Bagus, efisiensi di 97.5% harus tetap dijaga, jangan sampai drop karena panas berlebih. Laporin kalau ada hotspot.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">EP</div><div><div class="chat-user-meta"><span class="chat-user-role">Eko Prasetyo (SPV)</span> • 12:30</div><div class="chat-text-box">Sistem relay proteksi udah di-setting menyesuaikan beban tanpa Recti 8 sementara ini.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">RT</div><div><div class="chat-user-meta"><span class="chat-user-role">Rina T. (Admin)</span> • 13:00</div><div class="chat-text-box">Data pemakaian MW jam 12 udah ke-record di sistem ya pak.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">MF</div><div><div class="chat-user-meta"><span class="chat-user-role">M. Faruq (Sect Head)</span> • 13:05</div><div class="chat-text-box">Sip rin, thank you.</div></div></div>
+      </div><div class="chat-bar-footer"><input type="text" placeholder="Ketik pesan..."><button class="btn btn-primary">Kirim</button></div></div>
+    </div>
+  </div>
+
+  <div id="page-power" class="page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-icon" style="background:var(--green-bg); color:var(--green)">⚙️</div>
+        <div class="page-title"><h1>Power (Utilitas & WHB)</h1><p>Waste Heat Boiler dan Utilitas Pendukung Pabrik</p></div>
+      </div>
+    </div>
+    <div class="sub-nav">
+      <button class="sub-nav-btn active" onclick="switchTab('power','dash',this)">Dashboard</button>
+      <button class="sub-nav-btn" onclick="switchTab('power','log',this)">Log Shift</button>
+      <button class="sub-nav-btn" onclick="switchTab('power','tugas',this)">Pekerjaan Harian</button>
+      <button class="sub-nav-btn" onclick="switchTab('power','dokumen',this)">Dokumen</button>
+      <button class="sub-nav-btn" onclick="switchTab('power','org',this)">Struktur Personil</button>
+      <button class="sub-nav-btn" onclick="switchTab('power','chat',this)">Chat Internal</button>
+    </div>
+    
+    <div id="power-dash" class="tab-pane active" style="display:block;">
+      <div class="grid-4">
+        <div class="metric-card" style="border-top:3px solid var(--amber)"><div class="metric-label">Energi WHB (Aktual)</div><div class="metric-val val-amber">3.3 MW</div><div class="progress-bar-wrap"><div class="progress-fill" style="width:73.3%;background:var(--amber)"></div></div><div class="metric-sub">Kapasitas Maks: 4.5 MW</div></div>
+        <div class="metric-card"><div class="metric-label">Efisiensi WHB</div><div class="metric-val val-blue">35 %</div><div class="metric-sub">Range 30-40%</div></div>
+        <div class="metric-card"><div class="metric-label">Pressure Jaringan</div><div class="metric-val val-green">0.60 MPa</div><div class="metric-sub">Target: 0.55-0.65 MPa</div></div>
+        <div class="metric-card"><div class="metric-label">Status Pompa</div><div class="metric-val val-green">3 Unit Aktif</div><div class="metric-sub">2 Sentri, 1 Screw</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header">⚙️ Status Kinerja Unit Pompa Pabrik</div>
+        <div class="card-body" style="padding:0; overflow-x:auto;">
+          <table class="data-table">
+            <thead><tr><th>NAMA UNIT</th><th>TIPE POMPA</th><th>STATUS</th><th>FUNGSI</th></tr></thead>
+            <tbody>
+              <tr><td>Pompa Sentrifugal 1</td><td>Sentrifugal</td><td><span class="badge badge-green">Running</span></td><td>Utama</td></tr>
+              <tr><td>Pompa Sentrifugal 2</td><td>Sentrifugal</td><td><span class="badge badge-green">Running</span></td><td>Utama</td></tr>
+              <tr><td>Pompa Sentrifugal 3</td><td>Sentrifugal</td><td><span class="badge badge-amber">Standby / Cadangan</span></td><td>Backup</td></tr>
+              <tr><td>Pompa Sentrifugal 4</td><td>Sentrifugal</td><td><span class="badge badge-amber">Standby / Cadangan</span></td><td>Backup</td></tr>
+              <tr><td>Pompa Screw 1</td><td>Screw Pump</td><td><span class="badge badge-green">Running</span></td><td>Penyesuaian Sentrifugal</td></tr>
+              <tr><td>Pompa Screw 2</td><td>Screw Pump</td><td><span class="badge badge-amber">Standby</span></td><td>Backup Penyesuaian</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    
+    <div id="power-log" class="tab-pane">
+      <div class="card"><div class="card-header">Log Operan Shift Digital Historis</div><div class="card-body" style="padding:0;overflow-x:auto;">
+        <table class="data-table">
+          <thead><tr><th>Tanggal</th><th>Shift</th><th>Pengawas</th><th>WHB / Pressure</th><th>Status</th><th>Catatan Temuan</th></tr></thead>
+          <tbody>
+            <tr><td>03/06/2026</td><td><span class="badge badge-blue">Shift A</span></td><td>Jarwo S.</td><td>3.3 MW | 0.60 MPa</td><td><span class="badge badge-green">Selesai</span></td><td>Aman</td></tr>
+            <tr><td>03/06/2026</td><td><span class="badge badge-green">Shift B</span></td><td>Taufik R.</td><td>3.4 MW | 0.61 MPa</td><td><span class="badge badge-green">Selesai</span></td><td>Turbine sinkron grid</td></tr>
+            <tr><td>02/06/2026</td><td><span class="badge badge-amber">Shift C</span></td><td>Wahid K.</td><td>3.2 MW | 0.59 MPa</td><td><span class="badge badge-green">Selesai</span></td><td>Blowdown rutin</td></tr>
+            <tr><td>02/06/2026</td><td><span class="badge badge-blue">Shift A</span></td><td>Jarwo S.</td><td>3.3 MW | 0.60 MPa</td><td><span class="badge badge-green">Selesai</span></td><td>Aman</td></tr>
+            <tr><td>02/06/2026</td><td><span class="badge badge-green">Shift B</span></td><td>Taufik R.</td><td>3.5 MW | 0.62 MPa</td><td><span class="badge badge-green">Selesai</span></td><td>Aman</td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div>
+    <div id="power-tugas" class="tab-pane">
+      <div class="card"><div class="card-body">
+        <div class="task-item"><input type="checkbox" checked><div class="task-desc">Pembersihan endapan boiler</div><div class="task-progress-bg"><div class="task-progress-fill" style="width:90%"></div></div></div>
+        <div class="task-item"><input type="checkbox" checked><div class="task-desc">Monitoring pressure jaringan di 0.55-0.65 MPa</div><div class="task-progress-bg"><div class="task-progress-fill" style="width:100%"></div></div></div>
+      </div></div>
+    </div>
+    <div id="power-dokumen" class="tab-pane">
+      <div class="card"><div class="card-header">📂 Dokumen & Standar Operasional Utilitas</div><div class="card-body" style="padding:16px 0;">
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">📄</div><div style="flex:1"><div style="font-weight:600;font-size:13px">SOP Efisiensi Waste Heat Boiler</div><div style="font-size:11px;color:var(--text3)">PDF · 2.3 MB</div></div><span class="badge badge-green">Publik</span><button class="btn" style="background:var(--bg3)">Unduh</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">📄</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Manual Pompa Sentrifugal & Screw</div><div style="font-size:11px;color:var(--text3)">PDF · 4.1 MB</div></div><span class="badge badge-green">Publik</span><button class="btn" style="background:var(--bg3)">Unduh</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">🔒</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Diagram P&ID Utilitas Pabrik</div><div style="font-size:11px;color:var(--text3)">DWG · 8 MB · Confidential</div></div><span class="badge badge-amber">Terbatas</span><button class="btn" style="background:var(--bg3)">Request Akses</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">🔒</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Log Maintenance Pompa Sentrifugal #3</div><div style="font-size:11px;color:var(--text3)">PDF · 1.2 MB · Engineering Only</div></div><span class="badge badge-amber">Terbatas</span><button class="btn" style="background:var(--bg3)">Request Akses</button></div>
+      </div></div>
+    </div>
+    <div id="power-org" class="tab-pane">
+      <div class="org-grid">
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Ir. Teguh Prasetyo</h4><p>Dept Head</p></div></div><div class="org-meta-box"><span>📱 Ext 1601</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Jarwo Susanto</h4><p>Section Head</p></div></div><div class="org-meta-box"><span>📱 Ext 1602</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Taufik Rahman</h4><p>Supervisor</p></div></div><div class="org-meta-box"><span>📱 CH 11</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Wahid K.</h4><p>Supervisor</p></div></div><div class="org-meta-box"><span>📱 CH 11</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Hasanudin</h4><p>Supervisor</p></div></div><div class="org-meta-box"><span>📱 CH 11</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Dewi Lestari</h4><p>Admin Dept</p></div></div><div class="org-meta-box"><span>📱 Ext 1603</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👷</div><div class="org-info"><h4>Tim Boiler</h4><p>Worker</p></div></div><div class="org-meta-box"><span>📱 CH 12</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👷</div><div class="org-info"><h4>Tim Pompa Mekanik</h4><p>Worker</p></div></div><div class="org-meta-box"><span>📱 CH 12</span></div></div>
+      </div>
+    </div>
+    <div id="power-chat" class="tab-pane">
+      <div class="chat-area"><div class="chat-window">
+        <div class="chat-bubble-wrap"><div class="avatar">JS</div><div><div class="chat-user-meta"><span class="chat-user-role">Jarwo Susanto (Sect Head)</span> • 10:11</div><div class="chat-text-box">WHB energy saat ini terukur di 3.3 MW, efisiensi nangkring di 35%.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">TR</div><div><div class="chat-user-meta"><span class="chat-user-role">Taufik Rahman (SPV)</span> • 10:15</div><div class="chat-text-box">Betul pak, untuk jaga pressure di angka 0.60 MPa, Pompa Screw 1 kita nyalain buat penyesuaian Sentrifugal.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">WK</div><div><div class="chat-user-meta"><span class="chat-user-role">Wahid K. (SPV)</span> • 10:20</div><div class="chat-text-box">Sentrifugal 3 dan 4 aman posisinya standby, siap cover kalau ada trouble.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">DL</div><div><div class="chat-user-meta"><span class="chat-user-role">Dewi Lestari (Admin)</span> • 10:30</div><div class="chat-text-box">Pak Jarwo, laporan utilitas dan efisiensi WHB udah aku masukin ke sistem pusat ya.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">TP</div><div><div class="chat-user-meta"><span class="chat-user-role">Teguh Prasetyo (Dept Head)</span> • 11:00</div><div class="chat-text-box">Siap, pastikan limit maksimum 4.5 MW WHB tidak terlampaui saat beban puncak nanti. Jaga pressure jangan lewat 0.65 MPa.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">HS</div><div><div class="chat-user-meta"><span class="chat-user-role">Hasanudin (SPV)</span> • 11:05</div><div class="chat-text-box">Dilaksanakan pak Teguh. Tim lapangan standby.</div></div></div>
+      </div><div class="chat-bar-footer"><input type="text" placeholder="Ketik pesan..."><button class="btn btn-primary">Kirim</button></div></div>
+    </div>
+  </div>
+
+  <div id="page-purifikasi" class="page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-icon" style="background:var(--blue-bg); color:var(--accent)">💧</div>
+        <div class="page-title"><h1>Purifikasi (GTC)</h1><p>Pengendalian Emisi Lingkungan Berdasarkan Baku Mutu (Tahun 2000)</p></div>
+      </div>
+    </div>
+    <div class="sub-nav">
+      <button class="sub-nav-btn active" onclick="switchTab('purifikasi','dash',this)">Dashboard</button>
+      <button class="sub-nav-btn" onclick="switchTab('purifikasi','log',this)">Log Shift</button>
+      <button class="sub-nav-btn" onclick="switchTab('purifikasi','tugas',this)">Pekerjaan Harian</button>
+      <button class="sub-nav-btn" onclick="switchTab('purifikasi','dokumen',this)">Dokumen</button>
+      <button class="sub-nav-btn" onclick="switchTab('purifikasi','org',this)">Struktur Personil</button>
+      <button class="sub-nav-btn" onclick="switchTab('purifikasi','chat',this)">Chat Internal</button>
+    </div>
+    
+    <div id="purifikasi-dash" class="tab-pane active" style="display:block;">
+      <div class="card">
+        <div class="card-header">🌿 Pemantauan Baku Mutu Emisi (Efektif Tahun 2000)</div>
+        <div class="card-body" style="padding:0; overflow-x:auto;">
+          <table class="data-table">
+            <thead><tr><th>PARAMETER UJI</th><th>BATAS MAKSIMUM</th><th>HASIL AKTUAL</th><th>STATUS</th></tr></thead>
+            <tbody>
+              <tr><td>Opasitas</td><td>35 %</td><td>12 %</td><td><span class="badge badge-green">Lulus (Aman)</span></td></tr>
+              <tr><td>Partikel (Debu)</td><td>350 mg/m³</td><td>45 mg/m³</td><td><span class="badge badge-green">Lulus (Aman)</span></td></tr>
+              <tr><td>Sulfur Dioksida (SO2)</td><td>800 mg/m³</td><td>180 mg/m³</td><td><span class="badge badge-green">Lulus (Aman)</span></td></tr>
+              <tr><td>Hidrogen Fluorida (HF)</td><td>10 mg/m³</td><td>2.1 mg/m³</td><td><span class="badge badge-green">Lulus (Aman)</span></td></tr>
+              <tr><td>Nitrogen Oksida (NO2)</td><td>1000 mg/m³</td><td>120 mg/m³</td><td><span class="badge badge-green">Lulus (Aman)</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    
+    <div id="purifikasi-log" class="tab-pane">
+      <div class="card"><div class="card-header">Log Operan Shift Digital Historis</div><div class="card-body" style="padding:0;overflow-x:auto;">
+        <table class="data-table">
+          <thead><tr><th>Tanggal</th><th>Shift</th><th>Pengawas</th><th>Status Filter</th><th>Status</th><th>Catatan Temuan</th></tr></thead>
+          <tbody>
+            <tr><td>03/06/2026</td><td><span class="badge badge-blue">Shift A</span></td><td>Nina W.</td><td>Scrubber Aktif</td><td><span class="badge badge-green">Selesai</span></td><td>Semua batas aman</td></tr>
+            <tr><td>03/06/2026</td><td><span class="badge badge-green">Shift B</span></td><td>Eko S.</td><td>Filter Chamber B</td><td><span class="badge badge-green">Selesai</span></td><td>Pembersihan debu</td></tr>
+            <tr><td>02/06/2026</td><td><span class="badge badge-amber">Shift C</span></td><td>Dani R.</td><td>Scrubber Aktif</td><td><span class="badge badge-green">Selesai</span></td><td>Pemantauan rutin malam</td></tr>
+            <tr><td>02/06/2026</td><td><span class="badge badge-blue">Shift A</span></td><td>Nina W.</td><td>Scrubber Aktif</td><td><span class="badge badge-green">Selesai</span></td><td>Aman</td></tr>
+            <tr><td>02/06/2026</td><td><span class="badge badge-green">Shift B</span></td><td>Eko S.</td><td>Scrubber Aktif</td><td><span class="badge badge-green">Selesai</span></td><td>Aman</td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div>
+    <div id="purifikasi-tugas" class="tab-pane">
+      <div class="card"><div class="card-body">
+        <div class="task-item"><input type="checkbox" checked><div class="task-desc">Pemantauan Opasitas & Partikel melalui CEM</div><div class="task-progress-bg"><div class="task-progress-fill" style="width:100%"></div></div></div>
+        <div class="task-item"><input type="checkbox" checked><div class="task-desc">Pengecekan filter penangkap debu SO2 dan HF</div><div class="task-progress-bg"><div class="task-progress-fill" style="width:75%; background:var(--amber)"></div></div></div>
+      </div></div>
+    </div>
+    <div id="purifikasi-dokumen" class="tab-pane">
+      <div class="card"><div class="card-header">📂 Dokumen & Standar Operasional Purifikasi</div><div class="card-body" style="padding:16px 0;">
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">📄</div><div style="flex:1"><div style="font-weight:600;font-size:13px">SK Menteri Lingkungan Hidup No 13 Tahun 1995</div><div style="font-size:11px;color:var(--text3)">PDF · 2.0 MB</div></div><span class="badge badge-green">Publik</span><button class="btn" style="background:var(--bg3)">Unduh</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">📄</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Baku Mutu Emisi Kegiatan Lain (Th 2000)</div><div style="font-size:11px;color:var(--text3)">PDF · 1.5 MB</div></div><span class="badge badge-green">Publik</span><button class="btn" style="background:var(--bg3)">Unduh</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">🔒</div><div style="flex:1"><div style="font-weight:600;font-size:13px">SOP Kalibrasi Sensor HF & NO2</div><div style="font-size:11px;color:var(--text3)">PDF · 3.5 MB</div></div><span class="badge badge-amber">Terbatas</span><button class="btn" style="background:var(--bg3)">Request Akses</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">🔒</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Izin AMDAL Smelter Alamtri</div><div style="font-size:11px;color:var(--text3)">PDF · 12 MB</div></div><span class="badge badge-amber">Terbatas</span><button class="btn" style="background:var(--bg3)">Request Akses</button></div>
+      </div></div>
+    </div>
+    <div id="purifikasi-org" class="tab-pane">
+      <div class="org-grid">
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Ir. Wati Kusumawati</h4><p>Dept Head</p></div></div><div class="org-meta-box"><span>📱 Ext 1701</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Nina Wijaya</h4><p>Section Head</p></div></div><div class="org-meta-box"><span>📱 Ext 1702</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Eko Santoso</h4><p>Supervisor</p></div></div><div class="org-meta-box"><span>📱 CH 13</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Dani R.</h4><p>Supervisor</p></div></div><div class="org-meta-box"><span>📱 CH 13</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Bagas P.</h4><p>Supervisor</p></div></div><div class="org-meta-box"><span>📱 CH 13</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Siti Aminah</h4><p>Admin Dept</p></div></div><div class="org-meta-box"><span>📱 Ext 1703</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👷</div><div class="org-info"><h4>Tim Filter Bag</h4><p>Worker</p></div></div><div class="org-meta-box"><span>📱 CH 14</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👷</div><div class="org-info"><h4>Tim Laboran Udara</h4><p>Worker</p></div></div><div class="org-meta-box"><span>📱 CH 14</span></div></div>
+      </div>
+    </div>
+    <div id="purifikasi-chat" class="tab-pane">
+      <div class="chat-area"><div class="chat-window">
+        <div class="chat-bubble-wrap"><div class="avatar">NW</div><div><div class="chat-user-meta"><span class="chat-user-role">Nina Wijaya (Sect Head)</span> • 09:30</div><div class="chat-text-box">Hasil pemantauan emisi HF di 2.1 mg/m3, masih jauh di bawah batas maksimum 10 mg/m3.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">ES</div><div><div class="chat-user-meta"><span class="chat-user-role">Eko Santoso (SPV)</span> • 09:45</div><div class="chat-text-box">Mantap, partikel debu juga aman di 45 mg/m3. Filter bag GTC berfungsi optimal.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">DR</div><div><div class="chat-user-meta"><span class="chat-user-role">Dani R. (SPV)</span> • 09:50</div><div class="chat-text-box">Gua mau jadwalkan cleaning cyclone buat shift C nanti, debunya udah lumayan tebal.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">WK</div><div><div class="chat-user-meta"><span class="chat-user-role">Wati Kusumawati (Dept Head)</span> • 10:00</div><div class="chat-text-box">Oke silakan. Pastikan opasitas tidak melonjak saat cleaning ya. Target kita jaga di bawah 35%.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">SA</div><div><div class="chat-user-meta"><span class="chat-user-role">Siti Aminah (Admin)</span> • 10:15</div><div class="chat-text-box">Laporan baku mutu emisi udah disubmit ke KLHK, aman bu.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">BP</div><div><div class="chat-user-meta"><span class="chat-user-role">Bagas P. (SPV)</span> • 10:30</div><div class="chat-text-box">Tandon penangkap SO2 levelnya tinggal 30%, butuh refill air kapur buat besok.</div></div></div>
+      </div><div class="chat-bar-footer"><input type="text" placeholder="Ketik pesan..."><button class="btn btn-primary">Kirim</button></div></div>
+    </div>
+  </div>
+
+  <div id="page-potroom" class="page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-icon" style="background:var(--red-bg); color:var(--red)">🏭</div>
+        <div class="page-title"><h1>Potroom (Elektrolisis)</h1><p>Operasional Inti Sel Elektrolisis SY500 (Potroom 1 & 2)</p></div>
+      </div>
+    </div>
+    <div class="sub-nav">
+      <button class="sub-nav-btn active" onclick="switchTab('potroom','dash',this)">Dashboard</button>
+      <button class="sub-nav-btn" onclick="switchTab('potroom','log',this)">Log Shift</button>
+      <button class="sub-nav-btn" onclick="switchTab('potroom','tugas',this)">Pekerjaan Harian</button>
+      <button class="sub-nav-btn" onclick="switchTab('potroom','dokumen',this)">Dokumen</button>
+      <button class="sub-nav-btn" onclick="switchTab('potroom','org',this)">Struktur Personil</button>
+      <button class="sub-nav-btn" onclick="switchTab('potroom','chat',this)">Chat Internal</button>
+    </div>
+    
+    <div id="potroom-dash" class="tab-pane active" style="display:block;">
+      <div class="grid-4">
+        <div class="metric-card"><div class="metric-label">Target Produksi</div><div class="metric-val val-blue">1.000 ton</div><div class="metric-sub">Harian</div></div>
+        <div class="metric-card" style="border-top:3px solid var(--amber)"><div class="metric-label">Volume Tapping</div><div class="metric-val val-amber">847 ton</div><div class="progress-bar-wrap"><div class="progress-fill" style="width:84.7%;background:var(--amber)"></div></div><div class="metric-sub">Belum Tercapai (84.7%)</div></div>
+        <div class="metric-card"><div class="metric-label">Anode Change</div><div class="metric-val val-green">196 Pot</div><div class="metric-sub">Sesuai Jadwal</div></div>
+        <div class="metric-card"><div class="metric-label">Efisiensi Faraday</div><div class="metric-val val-green">91.4 %</div><div class="metric-sub">Sangat Baik</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header">📊 Distribusi Area Elektrolisis Potroom</div>
+        <div class="card-body" style="padding:0; overflow-x:auto;">
+          <table class="data-table">
+            <thead><tr><th>LOKASI / SEKTOR</th><th>JUMLAH POT AKTIF</th><th>STATUS TAPPING</th><th>STATUS KONDISI</th></tr></thead>
+            <tbody>
+              <tr><td>Potroom 1 - Area 1</td><td>50 Pot</td><td>Selesai Shift A</td><td><span class="badge badge-green">Aman</span></td></tr>
+              <tr><td>Potroom 1 - Area 2</td><td>50 Pot</td><td>Proses Shift B</td><td><span class="badge badge-green">Aman</span></td></tr>
+              <tr><td>Potroom 1 - Area 3</td><td>50 Pot</td><td>Menunggu</td><td><span class="badge badge-amber">Anode Change</span></td></tr>
+              <tr><td>Potroom 2 - Area 1</td><td>50 Pot</td><td>Selesai Shift A</td><td><span class="badge badge-green">Aman</span></td></tr>
+              <tr><td>Potroom 2 - Area 2</td><td>50 Pot</td><td>Proses Shift B</td><td><span class="badge badge-green">Aman</span></td></tr>
+              <tr><td>Potroom 2 - Area 3</td><td>50 Pot</td><td>Menunggu</td><td><span class="badge badge-green">Aman</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    
+    <div id="potroom-log" class="tab-pane">
+      <div class="card"><div class="card-header">Log Operan Shift Digital Historis</div><div class="card-body" style="padding:0;overflow-x:auto;">
+        <table class="data-table">
+          <thead><tr><th>Tanggal</th><th>Shift</th><th>Pengawas</th><th>Tapping / Ganti Anoda</th><th>Status</th><th>Catatan Temuan</th></tr></thead>
+          <tbody>
+            <tr><td>03/06/2026</td><td><span class="badge badge-blue">Shift A</span></td><td>Pakpahan R.</td><td>Tapping Area 1 | 70 Pot</td><td><span class="badge badge-green">Selesai</span></td><td>Aman</td></tr>
+            <tr><td>03/06/2026</td><td><span class="badge badge-green">Shift B</span></td><td>Reni A.</td><td>Tapping Area 2 | 65 Pot</td><td><span class="badge badge-green">Selesai</span></td><td>Penggantian anoda 196 pot lancar</td></tr>
+            <tr><td>02/06/2026</td><td><span class="badge badge-amber">Shift C</span></td><td>Gono F.</td><td>Tapping Area 3 | 60 Pot</td><td><span class="badge badge-green">Selesai</span></td><td>Penambahan liquid bath</td></tr>
+            <tr><td>02/06/2026</td><td><span class="badge badge-blue">Shift A</span></td><td>Pakpahan R.</td><td>Tapping Area 1 | 68 Pot</td><td><span class="badge badge-green">Selesai</span></td><td>Normal</td></tr>
+            <tr><td>02/06/2026</td><td><span class="badge badge-green">Shift B</span></td><td>Reni A.</td><td>Tapping Area 2 | 67 Pot</td><td><span class="badge badge-green">Selesai</span></td><td>Normal</td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div>
+    <div id="potroom-tugas" class="tab-pane">
+      <div class="card"><div class="card-body">
+        <div class="task-item"><input type="checkbox" checked><div class="task-desc">Siklus harian tapping metal 1000 ton</div><div class="task-progress-bg"><div class="task-progress-fill" style="width:84.7%; background:var(--amber)"></div></div></div>
+        <div class="task-item"><input type="checkbox" checked><div class="task-desc">Jadwal Anode Change (196 pot)</div><div class="task-progress-bg"><div class="task-progress-fill" style="width:100%;"></div></div></div>
+      </div></div>
+    </div>
+    <div id="potroom-dokumen" class="tab-pane">
+      <div class="card"><div class="card-header">📂 Dokumen & Standar Operasional Potroom</div><div class="card-body" style="padding:16px 0;">
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">📄</div><div style="flex:1"><div style="font-weight:600;font-size:13px">SOP Manajemen Pengendalian Anode Effect</div><div style="font-size:11px;color:var(--text3)">PDF · 2.8 MB</div></div><span class="badge badge-green">Publik</span><button class="btn" style="background:var(--bg3)">Unduh</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">📄</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Jadwal Distribusi Anode Change Bulanan</div><div style="font-size:11px;color:var(--text3)">XLSX · 500 KB</div></div><span class="badge badge-green">Publik</span><button class="btn" style="background:var(--bg3)">Unduh</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">🔒</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Data Efisiensi Termal Cell SY500</div><div style="font-size:11px;color:var(--text3)">XLSX · 1.5 MB · Confidential</div></div><span class="badge badge-amber">Terbatas</span><button class="btn" style="background:var(--bg3)">Request Akses</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">📄</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Kriteria Keselamatan Area Potroom Arus Tinggi</div><div style="font-size:11px;color:var(--text3)">PDF · 4.2 MB</div></div><span class="badge badge-green">Publik</span><button class="btn" style="background:var(--bg3)">Unduh</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">🔒</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Prosedur Startup Pot Baru</div><div style="font-size:11px;color:var(--text3)">PDF · 5.5 MB · Engineering Dept Only</div></div><span class="badge badge-amber">Terbatas</span><button class="btn" style="background:var(--bg3)">Request Akses</button></div>
+      </div></div>
+    </div>
+    <div id="potroom-org" class="tab-pane">
+      <div class="org-grid">
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Ir. Hasan Basri</h4><p>Dept Head</p></div></div><div class="org-meta-box"><span>📱 Ext 1801</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Surya Dharma</h4><p>Section Head</p></div></div><div class="org-meta-box"><span>📱 Ext 1802</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Pakpahan R.</h4><p>Supervisor</p></div></div><div class="org-meta-box"><span>📱 CH 15</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Reni Anjarwati</h4><p>Supervisor</p></div></div><div class="org-meta-box"><span>📱 CH 15</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Gono Fitrianto</h4><p>Supervisor</p></div></div><div class="org-meta-box"><span>📱 CH 15</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Ayu Lestari</h4><p>Admin Dept</p></div></div><div class="org-meta-box"><span>📱 Ext 1803</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👷</div><div class="org-info"><h4>Tim PTM Crane</h4><p>Worker</p></div></div><div class="org-meta-box"><span>📱 CH 16</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👷</div><div class="org-info"><h4>Tim Crust Breaking</h4><p>Worker</p></div></div><div class="org-meta-box"><span>📱 CH 16</span></div></div>
+      </div>
+    </div>
+    <div id="potroom-chat" class="tab-pane">
+      <div class="chat-area"><div class="chat-window">
+        <div class="chat-bubble-wrap"><div class="avatar">PR</div><div><div class="chat-user-meta"><span class="chat-user-role">Pakpahan R. (SPV)</span> • 15:15</div><div class="chat-text-box">Target tapping hari ini sekitar 1000 ton. Potroom 1 area 1 dan 2 udah selesai ditarik.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">RA</div><div><div class="chat-user-meta"><span class="chat-user-role">Reni Anjarwati (SPV)</span> • 15:20</div><div class="chat-text-box">Potroom 2 area 1 lagi jalan. Anode change kita hajar genap 196 pot hari ini biar ngejar schedule.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">GF</div><div><div class="chat-user-meta"><span class="chat-user-role">Gono Fitrianto (SPV)</span> • 15:30</div><div class="chat-text-box">Malam ini jadwal ganti anoda di Potroom 1 Area 3. Tim PTM tolong siapin crane nya.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">OP</div><div><div class="chat-user-meta"><span class="chat-user-role">Tim PTM Crane (Worker)</span> • 15:35</div><div class="chat-text-box">Crane di Potroom 1 ready komandan, oli hidrolik baru ditambahin tadi siang.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">SD</div><div><div class="chat-user-meta"><span class="chat-user-role">Surya Dharma (Sect Head)</span> • 15:45</div><div class="chat-text-box">Sip, jangan lupa jaga suhu bath. Hasil kalkulasi efisiensi kemarin 91.4%. Kalau ada voltage spike lapor ke Electrical.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">HB</div><div><div class="chat-user-meta"><span class="chat-user-role">Hasan Basri (Dept Head)</span> • 16:00</div><div class="chat-text-box">Tolong safety pas proses tapping dijaga ketat, pastikan krus tidak ada sisa air. APD level 3 wajib.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">AL</div><div><div class="chat-user-meta"><span class="chat-user-role">Ayu Lestari (Admin)</span> • 16:10</div><div class="chat-text-box">Data tonase tapping siang ini udah dilempar ke sistem Casting ya pak, total 847 ton yang jalan.</div></div></div>
+      </div><div class="chat-bar-footer"><input type="text" placeholder="Ketik pesan..."><button class="btn btn-primary">Kirim</button></div></div>
+    </div>
+  </div>
+
+  <div id="page-casting" class="page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-icon" style="background:var(--green-bg); color:var(--green)">🪙</div>
+        <div class="page-title"><h1>Casting Shop</h1><p>Pencetakan Aluminium Cair Menjadi Ingot Murni Komersial</p></div>
+      </div>
+    </div>
+    <div class="sub-nav">
+      <button class="sub-nav-btn active" onclick="switchTab('casting','dash',this)">Dashboard</button>
+      <button class="sub-nav-btn" onclick="switchTab('casting','log',this)">Log Shift</button>
+      <button class="sub-nav-btn" onclick="switchTab('casting','tugas',this)">Pekerjaan Harian</button>
+      <button class="sub-nav-btn" onclick="switchTab('casting','dokumen',this)">Dokumen</button>
+      <button class="sub-nav-btn" onclick="switchTab('casting','org',this)">Struktur Personil</button>
+      <button class="sub-nav-btn" onclick="switchTab('casting','chat',this)">Chat Internal</button>
+    </div>
+    
+    <div id="casting-dash" class="tab-pane active" style="display:block;">
+      <div class="grid-6">
+        <div class="metric-card" style="border-top:3px solid var(--amber)"><div class="metric-label">Ingot Selesai</div><div class="metric-val val-amber">948 <span style="font-size:14px;color:var(--text3)">ton</span></div><div class="progress-bar-wrap"><div class="progress-fill" style="width:98.7%;background:var(--amber)"></div></div><div class="metric-sub">98.7% Target: 960 ton</div></div>
+        <div class="metric-card"><div class="metric-label">Suplai Metal Potroom</div><div class="metric-val val-blue">1.000 ton</div><div class="metric-sub">Liquid Masuk</div></div>
+        <div class="metric-card"><div class="metric-label">Slag / Dross (Aktual)</div><div class="metric-val val-amber">52 ton</div><div class="metric-sub">Residu Pencetakan</div></div>
+        <div class="metric-card"><div class="metric-label">Purity Rata-rata</div><div class="metric-val val-green">99.76 %</div><div class="metric-sub">LME Grade</div></div>
+        <div class="metric-card"><div class="metric-label">Purity Maks</div><div class="metric-val val-green">99.85 %</div><div class="metric-sub">Batch Pagi</div></div>
+        <div class="metric-card"><div class="metric-label">Purity Min</div><div class="metric-val val-amber">99.70 %</div><div class="metric-sub">Dalam Spec</div></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">📋 Log Shift Hari Ini</div>
+          <div class="card-body" style="padding:16px;">
+            <div class="preview-card shift-a"><div class="preview-header"><span class="preview-title">Shift A</span><span>SPV: Gatot S.</span></div><div class="preview-desc">Cetakan ingot dibersihkan menyeluruh sebelum penuangan cairan dari krus. Slag di-skimming rutin.</div><div class="preview-footer"><div class="preview-stats">Ingot: 330 t | Purity: 99.75%</div><span class="badge badge-green">Selesai</span></div></div>
+            <div class="preview-card shift-b"><div class="preview-header"><span class="preview-title">Shift B</span><span>SPV: Ridwan H.</span></div><div class="preview-desc">Pengepakan bundel produk rapi, siap masuk gudang logistik ekspor.</div><div class="preview-footer"><div class="preview-stats">Ingot: 410 t | Purity: 99.78%</div><span class="badge badge-green">Selesai</span></div></div>
+            <div class="preview-card shift-c"><div class="preview-header"><span class="preview-title">Shift C</span><span>SPV: Tomi A.</span></div><div class="preview-desc">Operasional lini casting otomatis berjalan lancar aman.</div><div class="preview-footer"><div class="preview-stats">Ingot: 208 t | Purity: 99.74%</div><span class="badge badge-green">Selesai</span></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">🔥 Status Holding Furnace (Tungku Cetak)</div>
+          <div class="card-body" style="padding:0">
+            <table class="data-table">
+              <thead><tr><th>TUNGKU</th><th>SUHU METAL</th><th>LEVEL ISI</th><th>CASTING WHEEL</th></tr></thead>
+              <tbody>
+                <tr><td>Furnace 1</td><td>710 °C</td><td>80% Penuh</td><td><span class="badge badge-green">Running 12 t/h</span></td></tr>
+                <tr><td>Furnace 2</td><td>705 °C</td><td>30% Penuh</td><td><span class="badge badge-green">Running 12 t/h</span></td></tr>
+                <tr><td>Furnace 3</td><td>-</td><td>Kosong</td><td><span class="badge badge-amber">Maintenance</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div id="casting-log" class="tab-pane">
+      <div class="card"><div class="card-header">Log Operan Shift Digital Historis</div><div class="card-body" style="padding:0;overflow-x:auto;">
+        <table class="data-table">
+          <thead><tr><th>Tanggal</th><th>Shift</th><th>Pengawas</th><th>Ingot / Purity</th><th>Status</th><th>Catatan Temuan</th></tr></thead>
+          <tbody>
+            <tr><td>03/06/2026</td><td><span class="badge badge-blue">Shift A</span></td><td>Gatot S.</td><td>330 t | 99.75%</td><td><span class="badge badge-green">Selesai</span></td><td>Skimming dross lancar</td></tr>
+            <tr><td>03/06/2026</td><td><span class="badge badge-green">Shift B</span></td><td>Ridwan H.</td><td>410 t | 99.78%</td><td><span class="badge badge-green">Selesai</span></td><td>Pengepakan bundel rapi</td></tr>
+            <tr><td>03/06/2026</td><td><span class="badge badge-amber">Shift C</span></td><td>Tomi A.</td><td>208 t | 99.74%</td><td><span class="badge badge-green">Selesai</span></td><td>Casting stabil</td></tr>
+            <tr><td>02/06/2026</td><td><span class="badge badge-blue">Shift A</span></td><td>Gatot S.</td><td>320 t | 99.76%</td><td><span class="badge badge-green">Selesai</span></td><td>Aman</td></tr>
+            <tr><td>02/06/2026</td><td><span class="badge badge-green">Shift B</span></td><td>Ridwan H.</td><td>400 t | 99.77%</td><td><span class="badge badge-green">Selesai</span></td><td>Aman</td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div>
+    <div id="casting-tugas" class="tab-pane">
+      <div class="card"><div class="card-body">
+        <div class="task-item"><input type="checkbox" checked><div class="task-desc">Pengawasan suhu holding furnace logam cair</div><div class="task-progress-bg"><div class="task-progress-fill" style="width:100%"></div></div></div>
+        <div class="task-item"><input type="checkbox" checked><div class="task-desc">Skimming slag / dross (est. 52 ton) dari permukaan</div><div class="task-progress-bg"><div class="task-progress-fill" style="width:90%; background:var(--amber)"></div></div></div>
+      </div></div>
+    </div>
+    <div id="casting-dokumen" class="tab-pane">
+      <div class="card"><div class="card-header">📂 Dokumen & Standar Operasional Casting</div><div class="card-body" style="padding:16px 0;">
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">📄</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Standar Metalurgi Ingot Komersial</div><div style="font-size:11px;color:var(--text3)">PDF · 2.5 MB</div></div><span class="badge badge-green">Publik</span><button class="btn" style="background:var(--bg3)">Unduh</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">📄</div><div style="flex:1"><div style="font-weight:600;font-size:13px">SOP Skimming Dross Tungku</div><div style="font-size:11px;color:var(--text3)">PDF · 1.5 MB</div></div><span class="badge badge-green">Publik</span><button class="btn" style="background:var(--bg3)">Unduh</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">📄</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Laporan Produksi Casting</div><div style="font-size:11px;color:var(--text3)">XLSX · 1.0 MB</div></div><span class="badge badge-green">Publik</span><button class="btn" style="background:var(--bg3)">Unduh</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">🔒</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Data Purity Ekspor LME</div><div style="font-size:11px;color:var(--text3)">XLSX · 2.2 MB</div></div><span class="badge badge-amber">Terbatas</span><button class="btn" style="background:var(--bg3)">Request Akses</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">🔒</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Prosedur Uji Keretakan Bundel</div><div style="font-size:11px;color:var(--text3)">PDF · 3.8 MB</div></div><span class="badge badge-amber">Terbatas</span><button class="btn" style="background:var(--bg3)">Request Akses</button></div>
+      </div></div>
+    </div>
+    <div id="casting-org" class="tab-pane">
+      <div class="org-grid">
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Ir. Ahmad Fauzi</h4><p>Dept Head</p></div></div><div class="org-meta-box"><span>📱 Ext 1901</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Lina Putri</h4><p>Section Head</p></div></div><div class="org-meta-box"><span>📱 Ext 1902</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Gatot S.</h4><p>Supervisor</p></div></div><div class="org-meta-box"><span>📱 CH 17</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Ridwan H.</h4><p>Supervisor</p></div></div><div class="org-meta-box"><span>📱 CH 17</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Tomi A.</h4><p>Supervisor</p></div></div><div class="org-meta-box"><span>📱 CH 17</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Sari M.</h4><p>Admin Dept</p></div></div><div class="org-meta-box"><span>📱 Ext 1903</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👷</div><div class="org-info"><h4>Tim Furnace</h4><p>Worker</p></div></div><div class="org-meta-box"><span>📱 CH 18</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👷</div><div class="org-info"><h4>Tim Forklift</h4><p>Worker</p></div></div><div class="org-meta-box"><span>📱 CH 18</span></div></div>
+      </div>
+    </div>
+    <div id="casting-chat" class="tab-pane">
+      <div class="chat-area"><div class="chat-window">
+        <div class="chat-bubble-wrap"><div class="avatar">LP</div><div><div class="chat-user-meta"><span class="chat-user-role">Lina Putri (Sect Head)</span> • 16:04</div><div class="chat-text-box">Dari suplai potroom 1000 ton, kita estimasi net ingot 948 ton ya, sisanya 52 ton dross dipisah.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">GS</div><div><div class="chat-user-meta"><span class="chat-user-role">Gatot S. (SPV)</span> • 16:10</div><div class="chat-text-box">Siap, shift malam lanjut cetak sisa metal 208 ton di furnace 2.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">RH</div><div><div class="chat-user-meta"><span class="chat-user-role">Ridwan H. (SPV)</span> • 16:15</div><div class="chat-text-box">Tungku nomor 1 udah gua skim dross nya sampai bersih. Lanjut tuang.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">SM</div><div><div class="chat-user-meta"><span class="chat-user-role">Sari M. (Admin)</span> • 16:20</div><div class="chat-text-box">Data inventory stok gudang udah up to date, 50 kontainer siap besok pagi.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">OP</div><div><div class="chat-user-meta"><span class="chat-user-role">Tim Forklift (Worker)</span> • 16:25</div><div class="chat-text-box">Siap mbak Sari, forklift udah ngecas full buat besok muat barang ke truk.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">AF</div><div><div class="chat-user-meta"><span class="chat-user-role">Ahmad Fauzi (Dept Head)</span> • 16:30</div><div class="chat-text-box">Pertahankan kualitas cetakan, customer minta purity stabil di atas 99.75%.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">TA</div><div><div class="chat-user-meta"><span class="chat-user-role">Tomi A. (SPV)</span> • 16:35</div><div class="chat-text-box">Siap komandan, temperatur holding furnace kita jaga ketat di 710C.</div></div></div>
+      </div><div class="chat-bar-footer"><input type="text" placeholder="Ketik pesan..."><button class="btn btn-primary">Kirim</button></div></div>
+    </div>
+  </div>
+
+  <div id="page-lab" class="page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-icon">🧪</div>
+        <div class="page-title"><h1>Laboratorium Pengujian</h1><p>Analisis Bath Chemistry, Molekular Ratio, dan Komposisi</p></div>
+      </div>
+    </div>
+    <div class="sub-nav">
+      <button class="sub-nav-btn active" onclick="switchTab('lab','dash',this)">Dashboard</button>
+      <button class="sub-nav-btn" onclick="switchTab('lab','log',this)">Log Shift</button>
+      <button class="sub-nav-btn" onclick="switchTab('lab','tugas',this)">Pekerjaan Harian</button>
+      <button class="sub-nav-btn" onclick="switchTab('lab','dokumen',this)">Dokumen</button>
+      <button class="sub-nav-btn" onclick="switchTab('lab','org',this)">Struktur Personil</button>
+      <button class="sub-nav-btn" onclick="switchTab('lab','chat',this)">Chat Internal</button>
+    </div>
+    
+    <div id="lab-dash" class="tab-pane active" style="display:block;">
+      <div class="grid-4">
+        <div class="metric-card" style="border:1px solid var(--border); border-left:4px solid var(--green); background:var(--bg2)"><div class="metric-label">Sample Dianalisis Hari Ini</div><div class="metric-val val-green">47 <span style="font-size:14px;color:var(--text3)">sampel</span></div><div class="metric-sub">+8 sample antrian</div></div>
+        <div class="metric-card" style="border:1px solid var(--border);"><div class="metric-label">Kemurnian Al Ingot (Avg)</div><div class="metric-val">99.72 <span style="font-size:14px;color:var(--text3)">%</span></div><div class="metric-sub">Spec: ≥99.70%</div></div>
+        <div class="metric-card" style="border:1px solid var(--border);"><div class="metric-label">Kadar S CPC (Avg)</div><div class="metric-val">2.08 <span style="font-size:14px;color:var(--text3)">%</span></div><div class="metric-sub">Batas: ≤3.0%</div></div>
+        <div class="metric-card" style="border:1px solid var(--border);"><div class="metric-label">Cryolite Ratio (Sampel Bath)</div><div class="metric-val val-blue">2.25</div><div class="metric-sub">Molecular Ratio Avg</div></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><div style="display:flex;align-items:center;gap:8px">🧫 Hasil Analisis Terbaru</div></div>
+          <div class="card-body" style="padding:0">
+            <table class="data-table">
+              <thead><tr><th>SAMPLE ID</th><th>JENIS</th><th>PARAMETER</th><th>NILAI</th><th>SPESIFIKASI</th><th>HASIL</th></tr></thead>
+              <tbody>
+                <tr><td style="font-family:var(--mono)">AL-043-C</td><td>Al Ingot</td><td>Kemurnian</td><td>99.74%</td><td>≥99.70</td><td><span class="badge badge-green">Lulus</span></td></tr>
+                <tr><td style="font-family:var(--mono)">CPC-043-B</td><td>CPC</td><td>Sulfur (S)</td><td>2.08%</td><td>≤3.0%</td><td><span class="badge badge-green">Lulus</span></td></tr>
+                <tr><td style="font-family:var(--mono)">CPC-043-B</td><td>CPC</td><td>Volatile Matter</td><td>0.41%</td><td>≤0.5%</td><td><span class="badge badge-green">Lulus</span></td></tr>
+                <tr><td style="font-family:var(--mono)">GA-042-A</td><td>Green Anode</td><td>Densitas</td><td>1.638 g/cc</td><td>≥1.62</td><td><span class="badge badge-green">Lulus</span></td></tr>
+                <tr><td style="font-family:var(--mono)">BA-042-F1</td><td>Baked Anode</td><td>Resistivitas</td><td>54 μΩm</td><td>≤57</td><td><span class="badge badge-green">Lulus</span></td></tr>
+                <tr><td style="font-family:var(--mono)">BA-041-F2</td><td>Baked Anode</td><td>Porositas</td><td>23.8%</td><td>≤25%</td><td><span class="badge badge-green">Lulus</span></td></tr>
+                <tr><td style="font-family:var(--mono)">BATH-112</td><td>Electrolyte</td><td>Cryolite Ratio</td><td>2.25</td><td>2.20 - 2.30</td><td><span class="badge badge-green">Lulus</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div style="display:flex;align-items:center;gap:8px">📋 Antrian Sample Analisis</div></div>
+          <div class="card-body" style="padding:0">
+            <table class="data-table">
+              <thead><tr><th>SAMPLE ID</th><th>DARI DEPT.</th><th>PRIORITAS</th><th>ETA</th></tr></thead>
+              <tbody>
+                <tr><td style="font-family:var(--mono)">CPC-043-C</td><td>Kalsinasi</td><td><span class="badge badge-red">Urgent</span></td><td>+1 jam</td></tr>
+                <tr><td style="font-family:var(--mono)">AL-043-D</td><td>Casting</td><td><span class="badge badge-blue">Normal</span></td><td>+2 jam</td></tr>
+                <tr><td style="font-family:var(--mono)">BATH-018</td><td>Potroom</td><td><span class="badge badge-blue">Normal</span></td><td>+3 jam</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div id="lab-log" class="tab-pane">
+      <div class="card"><div class="card-header">Log Operan Shift Digital Historis</div><div class="card-body" style="padding:0;overflow-x:auto;">
+        <table class="data-table">
+          <thead><tr><th>Tanggal</th><th>Shift</th><th>Pengawas</th><th>Analisis / MR</th><th>Status</th><th>Catatan Temuan</th></tr></thead>
+          <tbody>
+            <tr><td>03/06/2026</td><td><span class="badge badge-blue">Shift A</span></td><td>Iman S.</td><td>45 Uji | 2.24 MR</td><td><span class="badge badge-green">Selesai</span></td><td>Fe/Si rendah aman</td></tr>
+            <tr><td>03/06/2026</td><td><span class="badge badge-green">Shift B</span></td><td>Fikri R.</td><td>39 Uji | 2.26 MR</td><td><span class="badge badge-green">Selesai</span></td><td>Uji ulang densitas</td></tr>
+            <tr><td>03/06/2026</td><td><span class="badge badge-amber">Shift C</span></td><td>Cindy T.</td><td>20 Uji | 2.25 MR</td><td><span class="badge badge-green">Selesai</span></td><td>Analisa malam</td></tr>
+            <tr><td>02/06/2026</td><td><span class="badge badge-blue">Shift A</span></td><td>Iman S.</td><td>42 Uji | 2.23 MR</td><td><span class="badge badge-green">Selesai</span></td><td>Aman</td></tr>
+            <tr><td>02/06/2026</td><td><span class="badge badge-green">Shift B</span></td><td>Fikri R.</td><td>40 Uji | 2.25 MR</td><td><span class="badge badge-green">Selesai</span></td><td>Kalibrasi spektro</td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div>
+    <div id="lab-tugas" class="tab-pane">
+      <div class="card"><div class="card-body">
+        <div class="task-item"><input type="checkbox" checked><div class="task-desc">Kalibrasi spektrometri XRF Analyzer</div><div class="task-progress-bg"><div class="task-progress-fill" style="width:80%; background:var(--amber)"></div></div></div>
+        <div class="task-item"><input type="checkbox" checked><div class="task-desc">Analisis Molecular Ratio dari sampel electrolyte</div><div class="task-progress-bg"><div class="task-progress-fill" style="width:100%"></div></div></div>
+      </div></div>
+    </div>
+    <div id="lab-dokumen" class="tab-pane">
+      <div class="card"><div class="card-header">📂 Dokumen & Standar Operasional Laboratorium</div><div class="card-body" style="padding:16px 0;">
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">📄</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Metode Standar Uji Kimia (SNI/ASTM)</div><div style="font-size:11px;color:var(--text3)">PDF · 3.2 MB</div></div><span class="badge badge-green">Publik</span><button class="btn" style="background:var(--bg3)">Unduh</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">📄</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Kompetensi Standar Pengujian (ISO 17025)</div><div style="font-size:11px;color:var(--text3)">PDF · 4.0 MB</div></div><span class="badge badge-green">Publik</span><button class="btn" style="background:var(--bg3)">Unduh</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">📄</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Buku Petunjuk Operasional XRF</div><div style="font-size:11px;color:var(--text3)">PDF · 6.8 MB</div></div><span class="badge badge-green">Publik</span><button class="btn" style="background:var(--bg3)">Unduh</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">🔒</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Spesifikasi Toleransi Material Alamtri</div><div style="font-size:11px;color:var(--text3)">PDF · 1.5 MB</div></div><span class="badge badge-amber">Terbatas</span><button class="btn" style="background:var(--bg3)">Request Akses</button></div>
+        <div class="doc-item"><div style="width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px">🔒</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Log Kalibrasi Sensor Tahunan</div><div style="font-size:11px;color:var(--text3)">XLSX · 900 KB</div></div><span class="badge badge-amber">Terbatas</span><button class="btn" style="background:var(--bg3)">Request Akses</button></div>
+      </div></div>
+    </div>
+    <div id="lab-org" class="tab-pane">
+      <div class="org-grid">
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Dr. Rina Kusuma</h4><p>Dept Head</p></div></div><div class="org-meta-box"><span>📱 Ext 2001</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Ratna Dewanti</h4><p>Section Head</p></div></div><div class="org-meta-box"><span>📱 Ext 2002</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Iman Santoso</h4><p>Supervisor</p></div></div><div class="org-meta-box"><span>📱 Ext 2003</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Fikri R.</h4><p>Supervisor</p></div></div><div class="org-meta-box"><span>📱 Ext 2004</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Cindy T.</h4><p>Supervisor</p></div></div><div class="org-meta-box"><span>📱 Ext 2005</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👤</div><div class="org-info"><h4>Jajang P.</h4><p>Admin Dept</p></div></div><div class="org-meta-box"><span>📱 Ext 2006</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👷</div><div class="org-info"><h4>Tim Preparasi</h4><p>Worker</p></div></div><div class="org-meta-box"><span>📱 CH 19</span></div></div>
+        <div class="org-card"><div class="org-head"><div class="org-avatar">👷</div><div class="org-info"><h4>Tim Sampling</h4><p>Worker</p></div></div><div class="org-meta-box"><span>📱 CH 19</span></div></div>
+      </div>
+    </div>
+    <div id="lab-chat" class="tab-pane">
+      <div class="chat-area"><div class="chat-window">
+        <div class="chat-bubble-wrap"><div class="avatar">RD</div><div><div class="chat-user-meta"><span class="chat-user-role">Ratna Dewanti (Sect Head)</span> • 13:40</div><div class="chat-text-box">Data pembacaan Cryolite Ratio dari sampel electrolyte potroom hari ini udah masuk ERP otomatis ya.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">IS</div><div><div class="chat-user-meta"><span class="chat-user-role">Iman Santoso (SPV)</span> • 13:45</div><div class="chat-text-box">Sampel CPC dari Kalsinasi udah kelar uji sulfur, lulus di angka 2.08%.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">FR</div><div><div class="chat-user-meta"><span class="chat-user-role">Fikri R. (SPV)</span> • 13:50</div><div class="chat-text-box">Mesin XRF udah dibersihin lensanya, siap buat digeber shift malam.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">CT</div><div><div class="chat-user-meta"><span class="chat-user-role">Cindy T. (SPV)</span> • 13:55</div><div class="chat-text-box">Purity ingot batch pagi super mulus, rata-rata nangkring di 99.76%.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">OP</div><div><div class="chat-user-meta"><span class="chat-user-role">Tim Sampling (Worker)</span> • 14:00</div><div class="chat-text-box">Otw bawa 20 sampel bath panas dari potroom utara, siap-siap ya tim prep.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">JP</div><div><div class="chat-user-meta"><span class="chat-user-role">Jajang P. (Admin)</span> • 14:10</div><div class="chat-text-box">Sertifikat analisis buat kontainer ekspor udah gua print dan stempel.</div></div></div>
+        <div class="chat-bubble-wrap"><div class="avatar">RK</div><div><div class="chat-user-meta"><span class="chat-user-role">Rina Kusuma (Dept Head)</span> • 14:15</div><div class="chat-text-box">Kerja bagus semua, jangan lupa isi log book harian sebelum serah terima.</div></div></div>
+      </div><div class="chat-bar-footer"><input type="text" placeholder="Ketik pesan..."><button class="btn btn-primary">Kirim</button></div></div>
+    </div>
+  </div>
+
+</div>
+<script>
+  // Script untuk menutup menu sidebar saat diklik di HP
+  document.addEventListener('click', function(e) {
+    var sidebar = document.querySelector('.sidebar');
+    var toggleBtn = document.querySelector('.mobile-menu-btn');
+    if (window.innerWidth <= 900) {
+      if (sidebar.classList.contains('open') && !sidebar.contains(e.target) && !toggleBtn.contains(e.target)) {
+        sidebar.classList.remove('open');
+      }
+    }
+  });
+</script>
+</body>
+</html>
